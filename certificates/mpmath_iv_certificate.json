@@ -1,0 +1,76 @@
+{
+  "backend": "A (quadrature-free outward-rounded mpmath.iv)",
+  "all_passed": true,
+  "p_star_iv": [
+    "3.56621916193747957521",
+    "3.56621916193747957556"
+  ],
+  "c_star_iv": [
+    "1.04392583932860234018",
+    "1.04392583932860234074"
+  ],
+  "script_sha256": {
+    "certifiers/cert_A1_A3b.py": "fa186010302f43eff69be9a5aecf7de45a80668b34049a8d0cc8725ad21dac33",
+    "certifiers/cert_A3c.py": "5fdf164642b363c2fed3a41fd3b78bdbfaa3faad823c3b93bb23d33bb52cafce",
+    "certifiers/cert_A4.py": "12d68b6d2e9a80a2f8bd69237d841d9bf43f738355272e09994942da082fee98",
+    "certifiers/cert_A5.py": "6a80641485bf9837bbecfea3aa3c0dae1335ec0209b094c78fac4b5ce255f24d"
+  },
+  "subchecks": {
+    "A1": {
+      "passed": true,
+      "summary": "[A1 PASS] (0.01s) p_* in [3.56621916193747957521, 3.56621916193747957556], c_* in [1.04392583932860234018, 1.04392583932860234074]"
+    },
+    "A3a": {
+      "passed": true,
+      "summary": "[A3a PASS] (0.01s) Small-s barrier (0, 0.02]: (H(s)/s - c_*)/s >= 0.014415558"
+    },
+    "A3b": {
+      "passed": true,
+      "summary": "[A3b PASS] (38.07s) Compact [0.02, 0.38]: 146 boxes, min(H(s)/s - c_*) >= 2.86587e-5 > 0"
+    },
+    "A3c": {
+      "passed": true,
+      "summary": "[A3c PASS] (10.61s) Certified d/ds [H_{p_*}(s)/s] < 0 on [0.38, 0.50] in 46 boxes! max slope <= -2.0219e-4 < 0"
+    },
+    "A4_Zone1": {
+      "passed": true,
+      "summary": "[A4-Zone1 PASS] (0.33s) 1D convexity proof of d/ds g_{1/s}(t) > 0 on (0, 1/2] x (0, 2.0]: 1418 1D boxes, min >= 1.295e-6"
+    },
+    "A4_Zone2a": {
+      "passed": true,
+      "summary": "[A4-Zone2a PASS] (1.88s) d/dt [(g_k - g_2)/(1/2-s)] > 0 on [0, 1/2] x [2.0, 2.25]: 3278 boxes, min >= 6.051e-5"
+    },
+    "A4_Zone2b": {
+      "passed": true,
+      "summary": "[A4-Zone2b PASS] (0.73s) (g_k - g_2)/(1/2-s) > 0 on [0, 1/2] x [2.25, 3.5]: 1796 boxes, min >= 9.787e-6"
+    },
+    "A4_Zone3a": {
+      "passed": true,
+      "summary": "[A4-Zone3a PASS] (19.00s) s in [0, 0.05]: 13 boxes, I(3.5)>=6.316e-4, I(7.0)>=0.03771 > peak=0.02628"
+    },
+    "A4_Zone3b": {
+      "passed": true,
+      "summary": "[A4-Zone3b PASS] (14.37s) s in [0.05, 0.35], t in [3.5, inf): 43 boxes, min I(t) >= 2.236e-4 > 0"
+    },
+    "A4_Zone3c": {
+      "passed": true,
+      "summary": "[A4-Zone3c PASS] (17.36s) s in [0.35, 0.50], t in [3.5, inf): 67 boxes, min J(sigma, t) >= 4.605e-4 > 0"
+    },
+    "A5_1": {
+      "passed": true,
+      "summary": "[A5-1 PASS] (0.03s) Corner Term 1 (lam=1, 0<delta<=0.06, ALL p in (2, p*]): 34 1D boxes, min margin/(p-2) >= 6.1079e-3"
+    },
+    "A5_2": {
+      "passed": true,
+      "summary": "[A5-2 PASS] (39.89s) Corner Term 2 on C=[0.50,0.56]x[0.85,1.00]: 212 2D boxes, min margin >= 6.40808e-6"
+    },
+    "A5_3": {
+      "passed": true,
+      "summary": "[A5-3 PASS] (5.83s) Upper Branch U(t) > 0 on ALL of T x (0, t_0]: 143 2D boxes, min U >= 5.9283e-5"
+    },
+    "A5_4": {
+      "passed": true,
+      "summary": "[A5-4 PASS] (639.54s) Exterior T \\ C (p=p* + ALL p in (2, p*]): 4052 2D boxes, min margin >= 1.4063e-8"
+    }
+  }
+}

@@ -1,0 +1,1005 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \put(10mm,-148.5mm){\makebox(0,0){\rotatebox{90}{\scriptsize\sffamily\textcolor{black!55}{AIRR.SCIENCE\enspace|\enspace ARR-2026-598M5HF45289R8N5\enspace|\enspace v1\enspace|\enspace 2026-12-12\enspace|\enspace https://airr.science/papers/ARR-2026-598M5HF45289R8N5/}}}}%
+  \fi
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\pstar}{p_\star}
+\newcommand{\cstar}{c_\star}
+\newcommand{\cedge}{c_{\mathrm{edge}}}
+\newcommand{\cStwo}{c_{S_2}}
+\newcommand{\cSone}{c_{S_1}}
+\newcommand{\qeff}{q_{\mathrm{eff}}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calC}{\mathcal{C}}
+
+\title{\textbf{The Sharp Fourth-Moment Gaussian Stability Constant\\for Rademacher Sums on $(2, 4)$}}
+
+\author{Lluis Eriksson\\
+\small Autonomous Institute for Research and Reasoning (AIRR)\\
+\small \texttt{https://airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S_a = \sum_{i=1}^n a_i \varepsilon_i$ be a normalized Rademacher sum with independent uniform signs $\varepsilon_i \in \{-1, +1\}$ and weight vector $a \in \R^n$ satisfying $\sum_{i=1}^n a_i^2 = 1$, and let $G \sim \mathcal{N}(0, 1)$ with $\mu_p = \E|G|^p = 2^{p/2}\Gamma((p+1)/2)/\sqrt{\pi}$. Resolving the open problem posed by Jakimiuk (2025) and left explicitly open for $2 < p < 4$ by Gao and Qian (2026), we determine the exact sharp fourth-moment Gaussian stability constant across the entire interval $2 < p < 4$:
+\begin{align*}
+c_p^* &:= \inf_{n \ge 1,\; \|a\|_2 = 1} \frac{\mu_p - \E|S_a|^p}{\sum_{i=1}^n a_i^4}
+= \min\!\left(2\bigl(\mu_p - 2^{p/2-1}\bigr),\; \frac{p(p-2)}{12}\mu_p\right) \\
+&\;= \begin{cases}
+2(\mu_p - 2^{p/2-1}), & 2 < p \le \pstar, \\[3pt]
+\dfrac{p(p-2)}{12}\mu_p, & \pstar \le p < 4,
+\end{cases}
+\end{align*}
+where $\pstar = 3.566219161937479575\ldots \in (2, 4)$ is the unique solution in $(2, 4)$ of $(24 - p(p-2))\Gamma((p+1)/2) = 12\sqrt{\pi}$, with $\cstar = c_{\pstar}^* = 1.043925839328602340\ldots$. Combined with the $p \ge 4$ theorem of Gao and Qian ($c_p^* = \mu_p - 1$), this completes the global three-phase diagram of $c_p^*$ for all $p > 2$: unique attainment at $S_2 = (\varepsilon_1 + \varepsilon_2)/\sqrt{2}$ on $(2, \pstar)$, double coexistence of $S_2$ and the Edgeworth limit at $\pstar$, strict non-attainment (Edgeworth infimum) on $(\pstar, 4)$, an exact algebraic identity at $p = 4$, and unique attainment at $S_1 = \varepsilon_1$ for $p > 4$. As consequences, we establish the sharp logarithmic second-moment (entropy) stability inequality $\E[G^2 \log G^2] - \E[S_a^2 \log S_a^2] \ge 2\psi(3/2)\sum_{i=1}^n a_i^4$ with unique attainment at $S_2$, an asymptotically sharp $L^p$-norm stability bound on $[\pstar, 4)$, and the exact Haagerup kernel bifurcation at $p = 3$ with slope $-\sqrt{2}/(16\sqrt{\pi})$ explaining why $\pstar \in (3, 4)$. Our proof combines purely analytic arguments (third-derivative concavity for $\pstar$, H\"older convexity for $q \ge 1/2$, an exact Maclaurin alternating-series proof for the entire upper branch $p \in [\pstar, 4)$ when $\max_i a_i^2 \le 1/2$, and split-coordinate weighted AM--GM with single- and double-integration-by-parts transfers) with quadrature-free outward-rounded interval certification in \texttt{mpmath.iv} for the remaining base-exponent and two-dimensional integral inequalities, supplemented by a zero-float rational verifier for constants/series and 20 constructive algebraic, convexity, and quadrature-envelope lemmas in standalone \texttt{Init}-only Lean~4.36.0.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 60E15 (Primary); 26D15, 42A38, 60G50 (Secondary).\\
+\textbf{Keywords:} Khintchine inequality, Rademacher sums, Gaussian stability, fourth-moment deficit, Haagerup Fourier integral, phase transition, certified interval arithmetic.
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+The classical Khintchine inequality compares the $L^p$ moments of a normalized Rademacher sum
+\[
+S_a := \sum_{i=1}^n a_i \varepsilon_i, \qquad a = (a_1, \dots, a_n) \in \R^n, \qquad \|a\|_2^2 = \sum_{i=1}^n a_i^2 = 1,
+\]
+where $\varepsilon_1, \dots, \varepsilon_n$ are independent Rademacher random variables ($\mathbb{P}(\varepsilon_i = \pm 1) = 1/2$), against those of a standard Gaussian $G \sim \mathcal{N}(0, 1)$, whose $p$-th absolute moment is
+\[
+\mu_p := \E|G|^p = \frac{2^{p/2}}{\sqrt{\pi}}\,\Gamma\!\left(\frac{p+1}{2}\right).
+\]
+For every $p > 2$, Haagerup's sharp Khintchine theorem \cite{Haagerup1981} (with earlier proofs for $p \ge 3$ by Whittle \cite{Whittle1960}, Young \cite{Young1976}, and Komorowski \cite{Komorowski1988}, and a streamlined Fourier proof by Nazarov and Podkorytov \cite{NazarovPodkorytov2000}) establishes the sharp upper bound
+\begin{equation}\label{eq:khintchine}
+\E|S_a|^p \le \mu_p,
+\end{equation}
+with strict inequality for every finite $n \ge 1$ and asymptotic sharpness along the symmetric averages $S_n := n^{-1/2}\sum_{i=1}^n \varepsilon_i$ as $n \to \infty$ by the Central Limit Theorem.
+
+Because equality in \eqref{eq:khintchine} is never attained for finite $n$, a natural quantitative stability problem asks for the exact rate at which the Gaussian moment deficit $\mu_p - \E|S_a|^p$ is controlled by the fourth-moment (Lindeberg--Lyapunov) non-Gaussianity functional
+\[
+q(a) := \sum_{i=1}^n a_i^4 = \frac{3 - \E S_a^4}{2} \in (0, 1].
+\]
+Indeed, an Edgeworth expansion of $S_a$ as $q(a) \to 0^+$ (Lemma~\ref{lem:edgeworth}) yields
+\[
+\mu_p - \E|S_a|^p = \frac{p(p-2)}{12}\mu_p\, q(a) + o(q(a)),
+\]
+showing that $q(a)$ is the exact linear scale of the deficit for every $p > 2$. In 2025, Jakimiuk \cite{Jakimiuk2025} established the first linear-in-$q(a)$ stability bounds of the form $\mu_p - \E|S_a|^p \ge c_p q(a)$ for $p > 2$ and posed the problem of determining the sharp constant
+\begin{equation}\label{eq:cpstar-def}
+c_p^* := \inf_{n \ge 1,\; \|a\|_2 = 1} \frac{\mu_p - \E|S_a|^p}{\sum_{i=1}^n a_i^4}.
+\end{equation}
+Recently, Gao and Qian \cite{GaoQian2026} (Theorem~1.1) resolved \eqref{eq:cpstar-def} for all $p \ge 4$, proving that
+\[
+c_p^* = \cSone(p) := \mu_p - 1 \qquad (p \ge 4),
+\]
+uniquely attained for $p > 4$ by the single-coordinate sum $S_1 = \varepsilon_1$ ($q(a) = 1$), while noting that at $p = 4$ the algebraic identity $\E S_a^4 = 3 - 2q(a)$ forces $(\mu_4 - \E S_a^4)/q(a) \equiv 2$ identically. For $2 < p < 4$, however, $\cSone(p) = \mu_p - 1$ is strictly larger than both the symmetric two-coordinate value
+\[
+\cStwo(p) := \frac{\mu_p - \E|S_2|^p}{q(S_2)} = 2\bigl(\mu_p - 2^{p/2-1}\bigr)
+\]
+and the Edgeworth constant
+\[
+\cedge(p) := \frac{p(p-2)}{12}\mu_p,
+\]
+so the entire interval $2 < p < 4$ remained completely open.
+
+Our main theorem resolves \eqref{eq:cpstar-def} completely on $(2, 4)$, uncovering a sharp interior phase transition at $\pstar \approx 3.566219$ and completing the global phase diagram for all $p > 2$.
+
+\begin{theorem}[Sharp Fourth-Moment Stability on $(2, 4)$]\label{thm:main}
+Let $2 < p < 4$. Then the sharp constant \eqref{eq:cpstar-def} is given by
+\begin{equation}\label{eq:main-formula}
+c_p^* = \min\bigl(\cStwo(p),\; \cedge(p)\bigr)
+= \begin{cases}
+2\bigl(\mu_p - 2^{p/2-1}\bigr), & 2 < p \le \pstar, \\[4pt]
+\dfrac{p(p-2)}{12}\mu_p, & \pstar \le p < 4,
+\end{cases}
+\end{equation}
+where $\pstar \in (2, 4)$ is the unique solution in $(2, 4)$ of the transcendental equation
+\begin{equation}\label{eq:pstar-eq}
+\bigl(24 - p(p-2)\bigr)\Gamma\!\left(\frac{p+1}{2}\right) = 12\sqrt{\pi},
+\end{equation}
+with certified numerical values
+\[
+\pstar = 3.566219161937479575396\ldots, \qquad \cstar := c_{\pstar}^* = 1.043925839328602340475\ldots
+\]
+Moreover, the extremizers of \eqref{eq:cpstar-def} are classified completely across $(2, 4)$:
+\begin{enumerate}
+\item \textup{(Phase I: $2 < p < \pstar$.)} Equality $\mu_p - \E|S_a|^p = c_p^* q(a)$ holds if and only if $S_a \overset{d}{=} S_2 = (\varepsilon_1 + \varepsilon_2)/\sqrt{2}$ (i.e., $a$ has exactly two nonzero coordinates equal to $\pm 1/\sqrt{2}$).
+\item \textup{(Coexistence Point: $p = \pstar$.)} Among finite sums, equality holds if and only if $S_a \overset{d}{=} S_2$, while the infimum is simultaneously approached asymptotically as $q(a) \to 0^+$ (in particular, along $S_n = n^{-1/2}\sum_{i=1}^n \varepsilon_i$ as $n \to \infty$).
+\item \textup{(Phase II: $\pstar < p < 4$.)} The infimum $c_p^* = \cedge(p)$ is \emph{strictly unattained} by any finite Rademacher sum: $\mu_p - \E|S_a|^p > \cedge(p) q(a)$ for every $n \ge 1$ and every $\|a\|_2 = 1$, whereas $(\mu_p - \E|S_n|^p)/q(S_n) \to \cedge(p)$ as $n \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+Combined with Gao and Qian \cite{GaoQian2026} ($c_p^* = \mu_p - 1$ for $p \ge 4$, uniquely attained at $S_1$ for $p > 4$), Theorem~\ref{thm:main} establishes the complete three-phase diagram of $c_p^*$ across all $p > 2$, depicted in Figure~\ref{fig:phase-diagram}(a).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/phase_diagram.pdf}
+\caption{\textbf{(a)} Global three-phase diagram of the sharp fourth-moment stability constant $c_p^*$ across $p > 2$, combining Theorem~\ref{thm:main} on $(2, 4)$ with Gao--Qian \cite{GaoQian2026} on $[4, \infty)$. Two phase transitions separate Phase~I ($S_2$ unique extremizer, $2 < p < \pstar$), Phase~II (strictly unattained Edgeworth infimum, $\pstar < p < 4$), and Phase~III ($S_1$ unique extremizer, $p > 4$). \textbf{(b)} Normalized Haagerup kernel excess $H_p(s)/s - \cedge(p)$ on $s \in (0, 1/2]$, displaying the exact bifurcation at $p = 3$ (Proposition~\ref{prop:bifurcation}) and strict interior positivity with double minimum at $s = 0^+$ and $s = 1/2$ at $p = \pstar$.}
+\label{fig:phase-diagram}
+\end{figure}
+
+Three direct consequences follow from our proof architecture.
+
+\begin{corollary}[Sharp Logarithmic Second-Moment / Entropy Stability]\label{cor:entropy}
+For every $n \ge 1$ and every $a \in \R^n$ with $\|a\|_2 = 1$,
+\begin{equation}\label{eq:entropy-stability}
+\E\bigl[G^2 \log G^2\bigr] - \E\bigl[S_a^2 \log S_a^2\bigr]
+\ge 2\psi(3/2)\sum_{i=1}^n a_i^4
+= 2(2 - \gamma - 2\ln 2)\sum_{i=1}^n a_i^4,
+\end{equation}
+where $\psi = \Gamma'/\Gamma$ is the digamma function, $\gamma$ is the Euler--Mascheroni constant, $2\psi(3/2) = 0.0729799479572\ldots$, and $0\log 0 := 0$. Equality holds in \eqref{eq:entropy-stability} if and only if $S_a \overset{d}{=} S_2$.
+\end{corollary}
+
+\begin{corollary}[$L^p$-Norm Fourth-Moment Stability on $(2, 4)$]\label{cor:lp-norm}
+For every $p \in (2, 4)$, $n \ge 1$, and $a \in \R^n$ with $\|a\|_2 = 1$,
+\begin{equation}\label{eq:lp-norm}
+\|G\|_p - \|S_a\|_p \ge \frac{c_p^*}{p\,\mu_p^{1 - 1/p}} \sum_{i=1}^n a_i^4.
+\end{equation}
+On the Edgeworth phase $p \in [\pstar, 4)$, the constant in \eqref{eq:lp-norm} simplifies to $\frac{p-2}{12}\mu_p^{1/p}$ and is asymptotically sharp as $q(a) \to 0^+$.
+\end{corollary}
+
+\begin{remark}
+On the $S_2$ phase $p \in (2, \pstar)$, we do \emph{not} claim sharpness of the constant in \eqref{eq:lp-norm}: because $x \mapsto x^{1/p}$ is strictly concave, the tangent inequality $\mu_p^{1/p} - x^{1/p} \ge \frac{1}{p}\mu_p^{1/p - 1}(\mu_p - x)$ has a strictly positive second-order gap at $x = \E|S_2|^p = 2^{p/2-1} < \mu_p$. On $[\pstar, 4)$, by contrast, $\E|S_n|^p \to \mu_p$, so the linearization becomes asymptotically exact.
+\end{remark}
+
+\begin{proposition}[Exact Haagerup Kernel Bifurcation at $p = 3$]\label{prop:bifurcation}
+For $2 < p < 4$ and $s \in (0, 1/2]$, let
+\[
+H_p(s) := \frac{1}{A_p}\int_0^\infty \Bigl(e^{-t^2/2} - |\cos(\sqrt{s}\,t)|^{1/s}\Bigr) t^{-p-1}\,dt,
+\qquad A_p := \frac{2^{1-p/2}\Gamma(2 - p/2)}{p(p-2)\mu_p}.
+\]
+Then as $s \to 0^+$,
+\begin{equation}\label{eq:kernel-asymp}
+\frac{H_p(s)}{s} = \cedge(p) + C_1(p)\,s - C_2(p)\,s^{(p-1)/2} + O\!\left(s^2 + s^{(p+1)/2}\right),
+\end{equation}
+with strictly positive constants
+\[
+C_1(p) = \frac{p(p-2)(4-p)(5p+2)}{1440}\mu_p, \qquad C_2(p) = \frac{\sqrt{2/\pi}\,\zeta(p+1)}{\pi^p A_p}.
+\]
+In particular:
+\begin{itemize}
+\item For $2 < p < 3$, the non-perturbative cosine-peak term $-C_2(p)s^{(p-1)/2}$ dominates $+C_1(p)s$, so $H_p(s)/s < \cedge(p)$ for all sufficiently small $s > 0$.
+\item At $p = 3$, both powers coalesce ($s^1 = s^{(3-1)/2}$) with exact negative net slope
+\[
+C_1(3) - C_2(3) = \frac{17\sqrt{2}}{240\sqrt{\pi}} - \frac{32\sqrt{2}}{240\sqrt{\pi}} = -\frac{\sqrt{2}}{16\sqrt{\pi}} < 0,
+\]
+so $H_3(s)/s < \cedge(3)$ near $s = 0^+$.
+\item For $3 < p < 4$, $+C_1(p)s$ dominates, so $s = 0^+$ becomes a strict local minimum of $H_p(s)/s$, which overtakes the competing minimum at $s = 1/2$ precisely at $p = \pstar \in (3, 4)$.
+\end{itemize}
+\end{proposition}
+
+\subsection{Proof Architecture and Transparent Verification Scope}
+
+A central obstacle for $2 < p < 4$ is that the standard symmetric Haagerup weighted AM--GM bound $\prod_{i=1}^n |\cos(a_i t)| \le \sum_{i=1}^n a_i^2 |\cos(a_i t)|^{1/a_i^2}$ breaks down whenever the largest variance weight $s_1 := \max_i a_i^2$ exceeds $1/2$: for $s_1 > 1/2$, the exponent $1/s_1 < 2$ leaves $|\cos(\sqrt{s_1}t)|^{1/s_1}$ above $\cos^2(t/\sqrt{2})$, and in fact $H_p(s)/s$ drops below $\cStwo(p)$ on $(1/2, 1)$ for $p \in (2, 4)$. To overcome this obstruction cleanly, we partition the unit sphere $\|a\|_2 = 1$ into three exhaustive regimes:
+\begin{itemize}
+\item \textbf{Case 1 ($q(a) \ge 1/2$, which includes all $s_1 \ge 1/\sqrt{2}$):} Resolved by a \emph{pure analytic proof} via H\"older's inequality $\E|S_a|^p \le (3 - 2q)^{(p-2)/2}$ and strict convexity of $q \mapsto \mu_p - (3 - 2q)^{(p-2)/2}$ (Proposition~\ref{prop:case1}).
+\item \textbf{Case 2 ($s_1 \le 1/2$, i.e., $k_i = 1/s_i \ge 2$ for all $i$):} Reduced via Haagerup's weighted AM--GM to the univariate inequality $H_p(s)/s \ge c_p^*$ on $s \in (0, 1/2]$. Here the entire \emph{upper branch} $p \in [\pstar, 4)$ is transferred from $p = \pstar$ by a purely analytic single-sign-change theorem (Theorem~\ref{thm:case2-upper}), whose core is an exact Maclaurin alternating-series proof that a trigonometric polynomial $W(u)$ is strictly negative on $(0, \pi/2]$ by two Leibniz terms ($10 - 3u^2 > 0$). Single-exponent positivity at $p = \pstar$ (Proposition~\ref{prop:case2-pstar}) and the lower-branch transfer on $(2, \pstar]$ via an exact zero-tail-error integration-by-parts monotonicity identity (Proposition~\ref{prop:case2-lower}) are certified with quadrature-free outward-rounded interval arithmetic (\texttt{mpmath.iv}).
+\item \textbf{Case 3 ($s_1 \in (1/2, 1/\sqrt{2})$ and $q(a) < 1/2$):} Resolved by a \emph{split-coordinate weighted AM--GM reduction} (Lemma~\ref{lem:split-amgm}) that isolates the heavy coordinate $s_1$ and averages the remaining coordinates $s_2, \dots, s_n$ with weights $\lambda_j = s_j/(1 - s_1)$ satisfying the \emph{exact} fourth-moment identity $q(a) = \sum_{j=2}^n \lambda_j \qeff(s_1, s_j)$. Parameterizing $s_j = \lambda(1 - s_1)$ maps the domain onto the exact rectangle $\calT = [1/2, 1/\sqrt{2}] \times [0, 1]$. We eliminate brittle sign-change counting via exact single- and double-integration-by-parts transfer identities (Lemma~\ref{lem:ibp-transfer}) and certify the corner rectangle $\calC = [0.50, 0.56] \times [0.85, 1.00]$ (splitting into an exact concavity + disjoint negative-lobe bound on $\lambda = 1$ uniformly down to $p \to 2^+$, and a zero-tangent symmetrized-IBP derivative kernel on $\calC$) together with the exterior $\calT \setminus \calC$ in outward-rounded \texttt{mpmath.iv}.
+\end{itemize}
+
+For epistemic transparency, Table~\ref{tab:verification} in Section~\ref{sec:verification} delineates precisely which components are purely analytic, which decisive integral inequalities rely on outward-rounded quadrature-free interval arithmetic (Backend~A, with all explicit remainder and tail formulas displayed in Appendix~\ref{app:tails}), which rational constants and series bounds are independently verified without floating-point arithmetic (Backend~B), and which supporting algebraic, series-decay, convexity, and quadrature-envelope lemmas are formalized in standalone \texttt{Init}-only Lean~4.36.0 (Backend~C).
+
+% ==============================================================================
+\section{Fourier Representation, Weighted AM--GM, and Transfer Identities}
+% ==============================================================================
+
+Throughout, we write $s_i := a_i^2$ for $i = 1, \dots, n$, assuming without loss of generality by symmetry and sign invariance that $s_1 \ge s_2 \ge \dots \ge s_n > 0$ with $\sum_{i=1}^n s_i = 1$ and $q = \sum_{i=1}^n s_i^2$.
+
+\begin{lemma}[Haagerup Fourier Representation on $(2, 4)$]\label{lem:fourier}
+For every $p \in (2, 4)$ and every random variable $X$ with $\E X^2 = 1$, $\E|X|^p < \infty$, and characteristic function $\phi_X(t) = \E[e^{itX}]$,
+\begin{equation}\label{eq:fourier-rep}
+\mu_p - \E|X|^p = \frac{1}{A_p}\int_0^\infty \Bigl(e^{-t^2/2} - \Re\,\phi_X(t)\Bigr) t^{-p-1}\,dt,
+\end{equation}
+where
+\begin{equation}\label{eq:Ap-exact}
+A_p := \frac{2^{1-p/2}\Gamma(2 - p/2)}{p(p-2)\mu_p} = \frac{\sqrt{\pi}\,2^{1-p}\Gamma(2 - p/2)}{p(p-2)\Gamma((p+1)/2)} > 0.
+\end{equation}
+In particular, for $S_a = \sum_{i=1}^n a_i \varepsilon_i$, $\phi_{S_a}(t) = \prod_{i=1}^n \cos(\sqrt{s_i}\,t)$, and
+\begin{equation}\label{eq:fourier-abs}
+\mu_p - \E|S_a|^p \ge \frac{1}{A_p}\int_0^\infty \left(e^{-t^2/2} - \prod_{i=1}^n |\cos(\sqrt{s_i}\,t)|\right) t^{-p-1}\,dt,
+\end{equation}
+with equality if and only if $\prod_{i=1}^n \cos(\sqrt{s_i}\,t) \ge 0$ for all $t \ge 0$ (in particular, equality holds whenever every distinct nonzero value of $|a_i|$ appears with even multiplicity, such as for $S_2$).
+\end{lemma}
+
+\begin{proof}
+For $2 < p < 4$, the standard Fourier identity
+\[
+|x|^p = \frac{1}{A_p}\int_0^\infty \left(\cos(tx) - 1 + \frac{t^2 x^2}{2}\right) t^{-p-1}\,dt
+\]
+holds for all $x \in \R$, with normalization constant determined by substituting $X = G$ and computing the Gaussian integral
+\[
+\int_0^\infty \frac{t^4}{12} e^{-t^2/2} t^{-p-1}\,dt = \frac{2^{1-p/2}\Gamma(2 - p/2)}{12} = A_p\,\frac{p(p-2)}{12}\mu_p = A_p\,\cedge(p),
+\]
+which gives \eqref{eq:Ap-exact}. Taking expectations for $G$ and $X$ with $\E X^2 = \E G^2 = 1$ cancels the $-1 + t^2/2$ terms and yields \eqref{eq:fourier-rep}. Since $\cos(\sqrt{s_i}\,t) \le |\cos(\sqrt{s_i}\,t)|$ pointwise, \eqref{eq:fourier-abs} follows immediately.
+\end{proof}
+
+\begin{lemma}[Edgeworth Asymptotics]\label{lem:edgeworth}
+For every $p \in (2, 4)$, $\lim_{n\to\infty} (\mu_p - \E|S_n|^p)/q(S_n) = \cedge(p)$, and therefore $c_p^* \le \cedge(p)$.
+\end{lemma}
+
+\begin{proof}
+Since $S_n = n^{-1/2}\sum_{i=1}^n \varepsilon_i$ has $q(S_n) = 1/n$ and characteristic function $\cos^n(t/\sqrt{n})$, we have
+\[
+n\Bigl(e^{-t^2/2} - \cos^n(t/\sqrt{n})\Bigr) \longrightarrow \frac{t^4}{12} e^{-t^2/2} \qquad (n \to \infty)
+\]
+pointwise on $(0, \infty)$. On $[0, \pi\sqrt{n}/2]$, using $\cos^n(t/\sqrt{n}) \le e^{-t^2/2}$ and $0 \le 1 - e^{-y} \le y$ with $y = n(-\log\cos(t/\sqrt{n}) - t^2/(2n)) \le C t^4/n$ on $[0, \sqrt{n}]$ (and $e^{-t^2/2} - \cos^n(t/\sqrt{n}) \le e^{-t^2/2}$ on $[\sqrt{n}, \pi\sqrt{n}/2]$, whose contribution is $\le n e^{-n/2} \to 0$), dominated convergence yields $\frac{1}{A_p}\int_0^{\pi\sqrt{n}/2} n(e^{-t^2/2} - \cos^n(t/\sqrt{n})) t^{-p-1}\,dt \to \frac{1}{A_p}\int_0^\infty \frac{t^4}{12}e^{-t^2/2} t^{-p-1}\,dt = \cedge(p)$. On $[\pi\sqrt{n}/2, \infty)$, the elementary bound $|e^{-t^2/2} - \cos^n(t/\sqrt{n})| \le 1$ gives
+\[
+\frac{n}{A_p}\int_{\pi\sqrt{n}/2}^\infty \bigl|e^{-t^2/2} - \cos^n(t/\sqrt{n})\bigr|\, t^{-p-1}\,dt
+\le \frac{n}{p A_p}\left(\frac{\pi\sqrt{n}}{2}\right)^{-p}
+= \frac{1}{p A_p}\left(\frac{2}{\pi}\right)^p n^{-(p-2)/2} \longrightarrow 0
+\]
+as $n \to \infty$ for every $p > 2$. Combining both segments proves $(\mu_p - \E|S_n|^p)/(1/n) \to \cedge(p)$.
+\end{proof}
+
+\begin{lemma}[Case 2 Weighted AM--GM Reduction]\label{lem:case2-amgm}
+If $s_1 \le 1/2$, then for every $p \in (2, 4)$,
+\begin{equation}\label{eq:case2-amgm}
+\mu_p - \E|S_a|^p \ge \sum_{i=1}^n s_i^2\,\frac{H_p(s_i)}{s_i},
+\end{equation}
+where $H_p(s) = \frac{1}{A_p}\int_0^\infty (e^{-t^2/2} - |\cos(\sqrt{s}\,t)|^{1/s}) t^{-p-1}\,dt$.
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{i=1}^n s_i = 1$ and $s_i > 0$, the weighted AM--GM inequality gives
+\[
+\prod_{i=1}^n |\cos(\sqrt{s_i}\,t)| = \prod_{i=1}^n \Bigl(|\cos(\sqrt{s_i}\,t)|^{1/s_i}\Bigr)^{s_i} \le \sum_{i=1}^n s_i |\cos(\sqrt{s_i}\,t)|^{1/s_i}.
+\]
+Subtracting from $e^{-t^2/2} = \sum_{i=1}^n s_i e^{-t^2/2}$ and substituting into \eqref{eq:fourier-abs} yields \eqref{eq:case2-amgm}.
+\end{proof}
+
+\begin{lemma}[Case 3 Split-Coordinate Weighted AM--GM Reduction]\label{lem:split-amgm}
+Suppose $n \ge 2$ and $s_1 \in (1/2, 1/\sqrt{2})$. Define the probability weights $\lambda_j := s_j / (1 - s_1) \in (0, 1]$ for $j = 2, \dots, n$, so $\sum_{j=2}^n \lambda_j = 1$. Then for every $p \in (2, 4)$,
+\begin{equation}\label{eq:split-amgm}
+\mu_p - \E|S_a|^p \ge \sum_{j=2}^n \lambda_j\, M_p(s_1, s_j)
+\qquad\text{and}\qquad
+q(a) = \sum_{j=2}^n \lambda_j\,\qeff(s_1, s_j),
+\end{equation}
+where
+\begin{align*}
+M_p(s_1, s_j) &:= \frac{1}{A_p}\int_0^\infty \Bigl(e^{-t^2/2} - |\cos(\sqrt{s_1}\,t)|\,|\cos(\sqrt{s_j}\,t)|^{(1-s_1)/s_j}\Bigr) t^{-p-1}\,dt, \\
+\qeff(s_1, s_j) &:= s_1^2 + (1 - s_1) s_j = s_1^2 + \lambda_j (1 - s_1)^2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Applying weighted AM--GM with weights $\lambda_j$ to $\prod_{j=2}^n |\cos(\sqrt{s_j}\,t)|$ (written as $\prod_{j=2}^n (|\cos(\sqrt{s_j}\,t)|^{1/\lambda_j})^{\lambda_j}$) gives
+\[
+|\cos(\sqrt{s_1}\,t)|\prod_{j=2}^n |\cos(\sqrt{s_j}\,t)| \le \sum_{j=2}^n \lambda_j |\cos(\sqrt{s_1}\,t)|\,|\cos(\sqrt{s_j}\,t)|^{(1-s_1)/s_j}.
+\]
+Substituting into \eqref{eq:fourier-abs} yields the first display of \eqref{eq:split-amgm}. For the exact fourth-moment identity (formalized for arbitrary $n$ in Lean~4, theorem \texttt{split\_coordinate\_q\_}\texttt{identity}),
+\[
+\sum_{j=2}^n \lambda_j\,\qeff(s_1, s_j) = s_1^2 \sum_{j=2}^n \lambda_j + (1 - s_1)\sum_{j=2}^n \frac{s_j}{1 - s_1}\,s_j = s_1^2 + \sum_{j=2}^n s_j^2 = q(a). \qedhere
+\]
+\end{proof}
+
+Next we record two exact integration-by-parts (IBP) transfer identities that generalize the Nazarov--Podkorytov sign-change principle and avoid brittle sign-change counting in two dimensions.
+
+\begin{lemma}[Single- and Double-IBP Positivity Transfers]\label{lem:ibp-transfer}
+Let $f : (0, \infty) \to \R$ be continuous, bounded on $[1, \infty)$, and satisfy $f(t) = O(t^6)$ as $t \to 0^+$. Let $p_0 \in (2, 4)$.
+\begin{enumerate}
+\item \textup{(Upper-Branch Single-IBP Transfer.)} Define $U(t) := \int_0^t f(u) u^{-p_0 - 1}\,du$. Then for every $p \in (p_0, 4)$,
+\begin{equation}\label{eq:upper-ibp}
+\int_0^\infty f(u) u^{-p-1}\,du = (p - p_0)\int_0^\infty U(t)\, t^{-(p-p_0)-1}\,dt.
+\end{equation}
+In particular, if $U(t) > 0$ for all $t > 0$, then $\int_0^\infty f(u) u^{-p-1}\,du > 0$ for every $p \in (p_0, 4)$.
+\item \textup{(Lower-Branch Double-IBP Transfer.)} Define
+\[
+I(u) := \int_0^u f(v) v^{-3}\,dv, \qquad R(t) := \int_t^\infty I(u)\, u^{-(p_0 - 2) - 1}\,du.
+\]
+Suppose $I(u)$ is bounded on $(0, \infty)$ with finite limit $I(\infty) = \lim_{u\to\infty} I(u)$. Then $R(0) = \frac{1}{p_0 - 2}\int_0^\infty f(v) v^{-p_0 - 1}\,dv$, and for every $p \in (2, p_0)$,
+\begin{equation}\label{eq:lower-ibp}
+\int_0^\infty f(v) v^{-p-1}\,dv = (p - 2)\int_0^\infty I(u) u^{-(p-2)-1}\,du = (p - 2)(p_0 - p)\int_0^\infty R(t)\, t^{p_0 - p - 1}\,dt.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:p2-limit}
+\lim_{p \to 2^+} \frac{1}{(p-2)/2}\cdot\frac{1}{A_p}\int_0^\infty f(v) v^{-p-1}\,dv = 4 I(\infty).
+\end{equation}
+In particular, if $R(t) > 0$ for all $t > 0$, then $\int_0^\infty f(v) v^{-p-1}\,dv > 0$ for every $p \in (2, p_0]$. Furthermore, if $I(u) > 0$ for all $u > t_{\mathrm{pos}}$, then $R(t) > 0$ holds automatically for all $t \ge t_{\mathrm{pos}}$, and $R(t) > 0$ on $(0, t_{\mathrm{pos}}]$ holds whenever $R(0) > \max_{0 \le t \le t_{\mathrm{pos}}} \int_0^t I(u) u^{-(p_0-2)-1}\,du$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $f(u) = O(u^6)$ near $0$, we have $U(t) = O(t^{6 - p_0})$ as $t \to 0^+$ and $U(t) = O(1)$ as $t \to \infty$, so the boundary term $[U(t) t^{-(p-p_0)}]_0^\infty$ vanishes for every $p \in (p_0, 4)$, yielding \eqref{eq:upper-ibp}. Likewise, $I(u) = O(u^4)$ as $u \to 0^+$ and $I(u) = O(1)$ as $u \to \infty$, so $[I(u) u^{-(p-2)}]_0^\infty = 0$ for all $p \in (2, 4)$, giving the first equality in \eqref{eq:lower-ibp} and the evaluation of $R(0)$ at $p = p_0$. Since $R(t) = O(t^{-(p_0-2)})$ as $t \to \infty$ and $R(0)$ is finite, $[-R(t) t^{p_0 - p}]_0^\infty = 0$ for all $p \in (2, p_0)$, giving the second equality in \eqref{eq:lower-ibp}. For \eqref{eq:p2-limit}, note from \eqref{eq:Ap-exact} that $\lim_{p\to 2^+}(p-2)A_p = \frac{1}{2}$, while for $\varepsilon := p - 2 \to 0^+$, $\varepsilon\int_0^\infty I(u) u^{-\varepsilon-1}\,du = I(\infty) + \varepsilon\int_0^1 I(u) u^{-\varepsilon-1}\,du + \varepsilon\int_1^\infty (I(u) - I(\infty)) u^{-\varepsilon-1}\,du \to I(\infty)$, yielding $\frac{2}{1/2} I(\infty) = 4 I(\infty)$. Finally, if $I(u) > 0$ on $(t_{\mathrm{pos}}, \infty)$, then $R(t) = \int_t^\infty I(u) u^{-(p_0-2)-1}\,du > 0$ directly for all $t \ge t_{\mathrm{pos}}$, while on $(0, t_{\mathrm{pos}}]$ we have $R(t) = R(0) - \int_0^t I(u) u^{-(p_0-2)-1}\,du > 0$.
+\end{proof}
+
+Finally, our quadrature-free interval certification relies on the following elementary midpoint-slope enclosure lemma (whose discrete algebraic envelope inequalities are formalized over $\Z$ in Lean~4 as \texttt{midpoint\_slope\_lower\_envelope} and \texttt{midpoint\_slope\_upper\_envelope}), requiring only a first-derivative enclosure.
+
+\begin{lemma}[Exact Midpoint-Slope Interval Integration Lemma]\label{lem:midpoint-slope}
+Let $f : [a, b] \to \R$ be continuous on $[a, b]$ and piecewise differentiable on $(a, b)$ with one-sided derivatives in $[L, U]$ everywhere on $(a, b)$. Set $h := b - a$ and $m := (a + b)/2$. Then
+\begin{equation}\label{eq:midpoint-slope}
+h\,f(m) - \frac{h^2}{8}(U - L) \le \int_a^b f(x)\,dx \le h\,f(m) + \frac{h^2}{8}(U - L).
+\end{equation}
+\textup{(On smooth subintervals where $U - L = O(h)$, the enclosure width is $O(h^3)$; across isolated cosine kinks where $U - L = O(1)$, it is $O(h^2)$.)}
+\end{lemma}
+
+\begin{proof}
+By the Mean Value Theorem, for $x \in [m, b]$ we have $f(m) + L(x - m) \le f(x) \le f(m) + U(x - m)$, while for $x \in [a, m]$ we have $f(m) + U(x - m) \le f(x) \le f(m) + L(x - m)$. Integrating the lower envelope over $[a, m]$ and $[m, b]$ gives
+\[
+\left(\frac{h}{2}f(m) - \frac{h^2}{8}U\right) + \left(\frac{h}{2}f(m) + \frac{h^2}{8}L\right) = h\,f(m) - \frac{h^2}{8}(U - L),
+\]
+and symmetrically for the upper envelope.
+\end{proof}
+
+% ==============================================================================
+\section{Uniqueness of the Phase Transition and Case 1 (\texorpdfstring{$q \ge 1/2$}{q >= 1/2})}
+% ==============================================================================
+
+Both the uniqueness of $\pstar$ and Case~1 admit completely elementary pure analytic proofs.
+
+\begin{proposition}[Uniqueness of $\pstar \in (2, 4)$]\label{prop:pstar-unique}
+The equation $\cStwo(p) = \cedge(p)$, equivalently \eqref{eq:pstar-eq}, has a unique solution $\pstar \in (2, 4)$. Moreover, $\cStwo(p) < \cedge(p)$ on $(2, \pstar)$ and $\cedge(p) < \cStwo(p)$ on $(\pstar, 4)$.
+\end{proposition}
+
+\begin{proof}
+Using $\mu_p = 2^{p/2}\Gamma((p+1)/2)/\sqrt{\pi}$, the inequality $\cStwo(p) < \cedge(p)$ is equivalent to
+\[
+2\bigl(\mu_p - 2^{p/2-1}\bigr) < \frac{p(p-2)}{12}\mu_p
+\iff \bigl(24 - p(p-2)\bigr)\Gamma\!\left(\frac{p+1}{2}\right) < 12\sqrt{\pi}.
+\]
+Setting $x := p - 1 \in [1, 3]$, we have $24 - p(p-2) = 25 - x^2 \ge 16 > 0$. Define on $[2, 4]$ the smooth function
+\[
+\Phi(p) := \log(25 - (p-1)^2) + \log\Gamma\!\left(\frac{p+1}{2}\right) - \log(12\sqrt{\pi}).
+\]
+Direct evaluation gives $\Phi(2) = \log(24 \cdot \frac{\sqrt{\pi}}{2}) - \log(12\sqrt{\pi}) = 0$ and $\Phi(4) = \log(16 \cdot \frac{3\sqrt{\pi}}{4}) - \log(12\sqrt{\pi}) = 0$. Differentiating once,
+\[
+\Phi'(p) = -\frac{2x}{25 - x^2} + \frac{1}{2}\psi\!\left(1 + \frac{x}{2}\right),
+\]
+so at the endpoints (using $\psi(3/2) = 2 - \gamma - 2\ln 2 \approx 0.03649$ and $\psi(5/2) = 8/3 - \gamma - 2\ln 2 \approx 0.70316$),
+\[
+\Phi'(2) = -\frac{1}{12} + \frac{1}{2}\psi(3/2) \approx -0.06509 < 0, \qquad
+\Phi'(4) = -\frac{3}{8} + \frac{1}{2}\psi(5/2) \approx -0.02342 < 0.
+\]
+Differentiating three times,
+\[
+\Phi'''(p) = -\frac{4x(75 + x^2)}{(25 - x^2)^3} + \frac{1}{8}\psi_2\!\left(1 + \frac{x}{2}\right),
+\]
+where the tetragamma function $\psi_2(z) = -2\sum_{m=0}^\infty (z + m)^{-3}$ is strictly negative on $(0, \infty)$. Since $x \in [1, 3]$ and $25 - x^2 \ge 16 > 0$, \emph{both} terms of $\Phi'''(p)$ are strictly negative on $[2, 4]$, so $\Phi'''(p) < 0$ everywhere on $[2, 4]$. By Rolle's theorem, $\Phi$ can have at most three zeros on $[2, 4]$ counted with multiplicity. Since $\Phi(2) = \Phi(4) = 0$ and $\Phi'(2) < 0$, $\Phi'(4) < 0$, $\Phi$ is negative immediately to the right of $2$ and positive immediately to the left of $4$; hence $\Phi$ has at least one—and therefore exactly one—interior zero $\pstar \in (2, 4)$, with $\Phi < 0$ on $(2, \pstar)$ and $\Phi > 0$ on $(\pstar, 4)$.
+\end{proof}
+
+\begin{proposition}[Case 1: $q(a) \ge 1/2$]\label{prop:case1}
+Let $p \in (2, 4)$ and $\|a\|_2 = 1$ with $q = q(a) \ge 1/2$ (which holds in particular whenever $s_1 \ge 1/\sqrt{2}$). Then
+\[
+\frac{\mu_p - \E|S_a|^p}{q} \ge \cStwo(p) \ge c_p^*,
+\]
+with equality $\frac{\mu_p - \E|S_a|^p}{q} = c_p^*$ if and only if $p \le \pstar$ and $S_a \overset{d}{=} S_2$.
+\end{proposition}
+
+\begin{proof}
+Since $2 < p < 4$, write $p = 2\theta + 4(1 - \theta)$ with $\theta = (4 - p)/2 \in (0, 1)$. By H\"older's inequality and $\E S_a^2 = 1$, $\E S_a^4 = 3 - 2q$,
+\begin{equation}\label{eq:case1-holder}
+\E|S_a|^p \le (\E S_a^2)^{(4-p)/2}(\E S_a^4)^{(p-2)/2} = (3 - 2q)^{(p-2)/2},
+\end{equation}
+with equality if and only if $|S_a|$ takes at most one nonzero value almost surely (i.e., $S_a^2 \in \{0, 3 - 2q\}$ a.s.). Define $g_p(q) := \mu_p - (3 - 2q)^{(p-2)/2}$ on $[0, 1]$. Then
+\[
+g_p''(q) = (p - 2)(4 - p)(3 - 2q)^{(p-6)/2} > 0 \qquad (q \in [0, 1]),
+\]
+so $g_p$ is strictly convex on $[0, 1]$. Moreover, at $q = 0$, $g_p(0) = \mu_p - 3^{(p-2)/2} < 0$ for all $p \in (2, 4)$: indeed, $p \mapsto \log(\mu_p / 3^{(p-2)/2}) = \frac{p}{2}\log 2 + \log\Gamma((p+1)/2) - \frac{1}{2}\log\pi - \frac{p-2}{2}\log 3$ is strictly convex on $[2, 4]$ (since $(\log\Gamma)'' = \psi_1 > 0$) and vanishes at both endpoints $p = 2$ and $p = 4$ (as $\mu_2 = 1 = 3^0$ and $\mu_4 = 3 = 3^1$). Because $g_p$ is strictly convex with $g_p(0) < 0$, the secant slope $q \mapsto g_p(q)/q$ is strictly increasing on $(0, 1]$ (its discrete algebraic secant-slope implication is formalized over $\Z$ in Lean~4, \texttt{case1\_convex\_slope\_strict}): for every $q \in (1/2, 1]$,
+\[
+\frac{g_p(q)}{q} > \frac{g_p(1/2)}{1/2} = 2\bigl(\mu_p - 2^{(p-2)/2}\bigr) = \cStwo(p) \ge c_p^*.
+\]
+At $q = 1/2$, equality requires equality in \eqref{eq:case1-holder} (so $S_a^2 \in \{0, 2\}$ a.s., which forces $S_a \overset{d}{=} S_2$) together with $\cStwo(p) = c_p^*$ (so $p \le \pstar$ by Proposition~\ref{prop:pstar-unique}).
+\end{proof}
+
+% ==============================================================================
+\section{Case 2: \texorpdfstring{$s_1 \le 1/2$}{s1 <= 1/2} (Pure Analytic Upper Branch and Certified Lower Branch)}
+% ==============================================================================
+
+By Lemma~\ref{lem:case2-amgm}, to handle all vectors with $s_1 \le 1/2$ it suffices to prove $H_p(s)/s \ge c_p^*$ for all $s \in (0, 1/2]$ and $p \in (2, 4)$, with strict inequality except at $(p, s) \in (2, \pstar] \times \{1/2\}$. Writing $k := 1/s \ge 2$, define the normalized Fourier kernels
+\[
+g_k(t) := k\Bigl(e^{-t^2/2} - |\cos(t/\sqrt{k})|^k\Bigr), \qquad g_\infty(t) := \frac{t^4}{12}e^{-t^2/2},
+\]
+so that $H_p(1/k)/(1/k) - \cedge(p) = \frac{1}{A_p}\int_0^\infty (g_k(t) - g_\infty(t)) t^{-p-1}\,dt$ and $H_p(1/k)/(1/k) - \cStwo(p) = \frac{1}{A_p}\int_0^\infty (g_k(t) - g_2(t)) t^{-p-1}\,dt$.
+
+\subsection{Pure Analytic Upper Branch (\texorpdfstring{$p \in [\pstar, 4)$}{p in [p*, 4)})}
+
+\begin{theorem}[Exact One-Sign-Change Theorem for $g_k - g_\infty$]\label{thm:case2-upper}
+For every real $k \ge 2$, the difference $g_k(t) - g_\infty(t)$ has \emph{exactly one sign change} on $(0, \infty)$: there exists $t_*(k) \in (0, \frac{\pi\sqrt{k}}{2})$ such that $g_k(t) > g_\infty(t)$ on $(0, t_*(k))$ and $g_k(t) < g_\infty(t)$ on $(t_*(k), \infty)$. Consequently, if $H_{\pstar}(s)/s \ge \cstar$ for all $s \in (0, 1/2]$, then $H_p(s)/s > \cedge(p)$ strictly for every $p \in (\pstar, 4)$ and every $s \in (0, 1/2]$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 ($t \ge \frac{\pi\sqrt{k}}{2}$).} For every $k \ge 2$ and $t \ge \frac{\pi\sqrt{k}}{2}$, we have $t^4/12 \ge \frac{\pi^4}{192}k^2$. Since $\pi^4 > 96$ (as $\pi > 3.1415 \implies \pi^4 > 97.4 > 96$),
+\[
+g_k(t) - g_\infty(t) \le \left(k - \frac{t^4}{12}\right)e^{-t^2/2} \le k\left(1 - \frac{\pi^4}{192}k\right)e^{-t^2/2} \le k\left(1 - \frac{\pi^4}{96}\right)e^{-t^2/2} < 0.
+\]
+
+\textbf{Step 2 ($t \in (0, \frac{\pi\sqrt{k}}{2})$).} Change variables to $u := t/\sqrt{k} \in (0, \pi/2)$ and define
+\[
+\psi_k(u) := \frac{e^{k u^2/2}}{k}\bigl(g_k(\sqrt{k}\,u) - g_\infty(\sqrt{k}\,u)\bigr) = 1 - e^{k u^2/2}(\cos u)^k - \frac{k}{12}u^4.
+\]
+As $u \to 0^+$, since $-\log(e^{u^2/2}\cos u) = \frac{u^4}{12} + \frac{u^6}{45} + O(u^8)$, we have $\psi_k(0) = 0$ and $\psi_k(u) = \frac{k}{45}u^6 + O(u^8) > 0$, while at the right endpoint $\psi_k(\pi/2) = 1 - \frac{\pi^4}{192}k \le 1 - \frac{\pi^4}{96} < 0$. Differentiating $\psi_k$ gives
+\[
+\psi_k'(u) = k u^3 \bigl(\Theta_k(u) - 1/3\bigr),
+\qquad
+\Theta_k(u) := e^{k u^2/2} (\cos u)^k \,\frac{\tan u - u}{u^3},
+\]
+where $\lim_{u\to 0^+} \Theta_k(u) = 1/3$ and (for every $k \ge 2 > 1$)
+\[
+\lim_{u\to \pi/2^-} \Theta_k(u) = \lim_{u\to\pi/2^-} e^{ku^2/2}(\cos u)^{k-1}\frac{\sin u - u\cos u}{u^3} = 0.
+\]
+Differentiating $\log\Theta_k(u)$ yields
+\[
+\frac{d}{du}\log\Theta_k(u) = -k(\tan u - u) + \frac{\tan^2 u}{\tan u - u} - \frac{3}{u} = (\tan u - u)\bigl(R(u) - k\bigr),
+\]
+where
+\[
+R(u) := \frac{\tan^2 u/(\tan u - u) - 3/u}{\tan u - u} = \frac{\tan^2 u}{(\tan u - u)^2} - \frac{3}{u(\tan u - u)}.
+\]
+As $u \to 0^+$, using $\tan u = u + \frac{1}{3}u^3 + \frac{2}{15}u^5 + O(u^7)$, we have $\frac{\tan^2 u}{\tan u - u} - \frac{3}{u} = \frac{4}{5}u + O(u^3)$, so $R(u) = \frac{12}{5u^2} + O(1) \to +\infty$; as $u \to \pi/2^-$, $\tan u \to +\infty$ gives $R(\pi/2^-) = 1$.
+
+We now prove that $R'(u) < 0$ everywhere on $(0, \pi/2)$. Writing $s := \sin u$ and $c := \cos u$, we have $\tan u - u = (s - uc)/c$ and $(s - uc)' = us$, so $R(u) = \frac{s^2}{(s - uc)^2} - \frac{3c}{u(s - uc)}$. Differentiating each term directly (using $s^2 + c^2 = 1$ in the first and noting that $\pm 3u^2 sc$ cancel in the second) yields
+\[
+R'(u) = \frac{2s(sc - u)}{(s - uc)^3} + \frac{3\bigl(sc + u(s^2 - c^2)\bigr)}{u^2(s - uc)^2}.
+\]
+Clearing the strictly positive denominator $u^2(s - uc)^3 = u^2(\tan u - u)^3\cos^3 u$ and multiplying by $4$,
+\begin{align*}
+4u^2(\tan u - u)^3\cos^3(u)\,R'(u)
+&= 4\Bigl[2u^2 s(sc - u) + 3(s - uc)\bigl(sc + u(s^2 - c^2)\bigr)\Bigr] \\
+&= 4\Bigl[3c s^2 + (3s^3 - 6s c^2)u + (3c^3 - s^2 c)u^2 - 2s u^3\Bigr].
+\end{align*}
+Applying the triple-angle identities $4c s^2 = \cos u - \cos(3u)$, $4(s^3 - 2s c^2) = \sin u - 3\sin(3u)$, and $4(3c^3 - s^2 c) = 4\cos(3u) + 8\cos u$ yields
+\begin{align*}
+4u^2(\tan u - u)^3\cos^3(u)\,R'(u) = W(u)
+&:= (4u^2 - 3)\cos(3u) - 9u\sin(3u) \\
+&\quad + (8u^2 + 3)\cos u + (3u - 8u^3)\sin u.
+\end{align*}
+Substituting the Maclaurin series of $\cos(3u)$, $\sin(3u)$, $\cos u$, and $\sin u$ into $W(u)$, the coefficient of $\frac{(-1)^{m+1}}{(2m)!} u^{2m}$ for every $m \ge 2$ is
+\begin{align*}
+c_m &= \Bigl[3\cdot 9^m + 4(2m)(2m-1)9^{m-1} - 9(2m)3^{2m-1}\Bigr] \\
+&\quad + \Bigl[-3 + 8(2m)(2m-1) + 3(2m) + 8(2m)(2m-1)(2m-2)\Bigr] \\
+&= 9^{m-1}(16m^2 - 62m + 27) + (64m^3 - 64m^2 + 22m - 3),
+\end{align*}
+which vanishes for $m = 0, 1$ by direct check ($W(0) = 0$, $W''(0) = 0$) and for $m = 2, 3$ ($c_2 = 9(-33) + 297 = 0$, $c_3 = 81(-15) + 1215 = 0$). Thus
+\begin{equation}\label{eq:W-series}
+W(u) = \sum_{m=4}^\infty (-1)^{m+1} \frac{c_m}{(2m)!} u^{2m}.
+\end{equation}
+For every $m \ge 4$, $16m^2 - 62m + 27 \ge 35 > 0$ and $64m^3 - 64m^2 + 22m - 3 \ge 3157 > 0$, so $c_m > 0$. Furthermore, for all $u \in (0, \pi/2]$ (using $\pi/2 < 1.571$), the magnitude ratio of consecutive terms satisfies
+\[
+\frac{c_{m+1}}{(2m+1)(2m+2) c_m}\left(\frac{\pi}{2}\right)^2 < \frac{c_{m+1}\cdot 1571^2}{(2m+1)(2m+2)\cdot 1000^2 \cdot c_m} < 1 \qquad (\forall m \ge 4):
+\]
+for $m = 4, 5, 6$ this holds by direct exact arithmetic (with maximum ratio $0.74022 < 1$ at $m = 4$), while for all $m \ge 7$ we have $16(m+1)^2 - 62(m+1) + 27 \le 2(16m^2 - 62m + 27)$ and $64(m+1)^3 - 64(m+1)^2 + 22(m+1) - 3 \le 18(64m^3 - 64m^2 + 22m - 3)$, whence $c_{m+1} \le 18 c_m$ and $18 \cdot 1571^2 = 44{,}424{,}738 < 15 \cdot 16 \cdot 10^6 \le (2m+1)(2m+2)\cdot 10^6$ (formalized universally for all $m \ge 4$ in Lean~4, theorem \texttt{W\_maclaurin\_universal\_decay}). By the Leibniz alternating series test, $W(u)$ is strictly bounded above by its first two nonzero terms ($m = 4$ and $m = 5$, where $c_4/8! = 32/45$ and $c_5/10! = 16/75$):
+\[
+W(u) \le -\frac{32}{45}u^8 + \frac{16}{75}u^{10} = -\frac{16}{225}u^8(10 - 3u^2) < 0 \qquad \forall u \in (0, \pi/2],
+\]
+since $3(\pi/2)^2 < 3(1.571)^2 = 7.4042 < 10$. Hence $R'(u) < 0$ everywhere on $(0, \pi/2)$, so $R(u)$ decreases strictly from $+\infty$ to $1$.
+
+Because $k \ge 2 > 1$, the difference $R(u) - k$ crosses zero \emph{exactly once} on $(0, \pi/2)$ (from $+$ to $-$ at a unique $u_1(k)$). Consequently, $\Theta_k(u)$ increases strictly on $(0, u_1(k))$ from $\Theta_k(0^+) = 1/3$ to a unique maximum $\Theta_k(u_1(k)) > 1/3$, and then decreases strictly on $(u_1(k), \pi/2)$ down to $\Theta_k(\pi/2^-) = 0$. Thus $\psi_k'(u) = k u^3(\Theta_k(u) - 1/3)$ vanishes at a unique point $u_2(k) \in (u_1(k), \pi/2)$, being strictly positive on $(0, u_2(k))$ and strictly negative on $(u_2(k), \pi/2)$. Since $\psi_k(0) = 0$ and $\psi_k(\pi/2) < 0$, $\psi_k(u)$ rises strictly on $(0, u_2(k))$ (staying strictly positive) and falls strictly on $(u_2(k), \pi/2)$ to a negative value, yielding a \emph{unique} zero $u_*(k) \in (u_2(k), \pi/2)$. Combined with Step~1, $g_k(t) - g_\infty(t)$ changes sign exactly once on $(0, \infty)$ at $t_*(k) := \sqrt{k}\,u_*(k)$.
+
+\textbf{Step 3 (Nazarov--Podkorytov transfer).} Let $p \in (\pstar, 4)$ and $s = 1/k \in (0, 1/2]$, and set $t_* := t_*(k)$. Since $t \mapsto (t/t_*)^{-(p-\pstar)} - 1$ has the exact same strict sign as $g_k(t) - g_\infty(t)$ on $(0, t_*) \cup (t_*, \infty)$,
+\begin{align*}
+A_p\left(\frac{H_p(s)}{s} - \cedge(p)\right)
+&= \int_0^\infty (g_k(t) - g_\infty(t)) t^{-p-1}\,dt \\
+&> t_*^{-(p-\pstar)} \int_0^\infty (g_k(t) - g_\infty(t)) t^{-\pstar-1}\,dt \\
+&= t_*^{-(p-\pstar)} A_{\pstar}\left(\frac{H_{\pstar}(s)}{s} - \cstar\right) \ge 0. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Certified Positivity at \texorpdfstring{$p = \pstar$}{p = p*} and Lower Branch (\texorpdfstring{$2 < p \le \pstar$}{2 < p <= p*})}
+
+\begin{proposition}[Case 2 Base Case at $p = \pstar$]\label{prop:case2-pstar}
+For every $s \in (0, 1/2)$, $H_{\pstar}(s)/s > \cstar$, while $H_{\pstar}(1/2)/(1/2) = \cstar$.
+\end{proposition}
+
+\begin{proof}
+We certify $H_{\pstar}(s)/s - \cstar > 0$ on $(0, 1/2)$ in three seamless, non-overlapping subintervals via outward-rounded \texttt{mpmath.iv} (Backend~A, Subchecks \texttt{A3a}--\texttt{A3c}):
+\begin{enumerate}
+\item \textbf{Asymptotic regime $s \in (0, 0.02]$ (\texttt{A3a}):} Using the explicit non-asymptotic remainder and cosine-peak tail bounds derived in Appendix~\ref{app:a3a}, we certify $(H_{\pstar}(s)/s - \cstar)/s \ge C_1(\pstar) - C_2(\pstar) s^{(\pstar-3)/2} - R_{\mathrm{rem}}(s) \ge 0.01441 > 0$ uniformly across $(0, 0.02]$.
+\item \textbf{Interior regime $s \in [0.02, 0.38]$ (\texttt{A3b}):} Splitting $\int_0^\infty (g_{1/s}(t) - g_\infty(t)) t^{-\pstar-1}\,dt$ at $t_{\mathrm{mid}} = \min(5.5, \pi/(2\sqrt{s_{\mathrm{hi}}}))$ into the central segment (with explicit small-$t$ bound on $[0, 0.20]$ and $O(h^3)$ midpoint-slope on $[0.20, t_{\mathrm{mid}}]$), the Gaussian tail on $[t_{\mathrm{mid}}, \infty)$, and the outer cosine lobes ($N = 4$ explicit lobes on $[0.02, 0.32]$, $N = 6$ on $[0.32, 0.38]$, plus the explicit tail bound \eqref{eq:a3b-tail} of Appendix~\ref{app:a3a}), Backend~A certifies $H_{\pstar}(s)/s - \cstar \ge 2.865 \times 10^{-5} > 0$ on $[0.02, 0.38]$ (146 boxes).
+\item \textbf{Endpoint slope regime $s \in [0.38, 0.50]$ (\texttt{A3c}):} Because $H_{\pstar}(s)/s - \cstar$ vanishes at $s = 1/2$, we substitute $u = \sqrt{s}\,t$ so that $H_p(s)/s = \frac{s^{p/2-1}}{A_p}\int_0^\infty (e^{-u^2/(2s)} - |\cos u|^{1/s}) u^{-p-1}\,du$, and differentiate directly with respect to $s$ to obtain the $\tan$-free identity
+\begin{align*}
+\frac{d}{ds}\!\left(\frac{H_{\pstar}(s)}{s}\right)
+&= \frac{s^{\pstar/2 - 2}}{A_{\pstar}}\int_0^\infty \Biggl[\left(\frac{\pstar}{2} - 1 + \frac{u^2}{2s}\right)e^{-u^2/(2s)} \\
+&\qquad\qquad\qquad - \left(\frac{\pstar}{2} - 1 - \frac{1}{s}\log|\cos u|\right)|\cos u|^{1/s}\Biggr] u^{-\pstar-1}\,du.
+\end{align*}
+On $[\pi/2, \infty)$, the cosine term is nonpositive everywhere and the Gaussian tail on $[3\pi/2, \infty)$ satisfies the explicit bound \eqref{eq:a3c-tail} ($< 10^{-9}$); outward-rounded midpoint-slope integration certifies $\frac{d}{ds}(H_{\pstar}(s)/s) \le -2.02 \times 10^{-4} < 0$ across $[0.38, 0.50]$ (46 boxes), proving $H_{\pstar}(s)/s > H_{\pstar}(1/2)/(1/2) = \cstar$ for every $s \in [0.38, 1/2)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Case 2 Lower Branch via Single-Sign-Change and Zero-Tail-Error IBP Monotonicity]\label{prop:case2-lower}
+For every $s \in (0, 1/2)$ (i.e., $k = 1/s > 2$), the integrated kernel
+\begin{equation}\label{eq:Ik-def}
+I_k(t) := \int_0^t \bigl(g_k(v) - g_2(v)\bigr) v^{-3}\,dv
+\end{equation}
+changes sign \emph{exactly once} on $(0, \infty)$ (from negative on $(0, u_*(k))$ to positive on $(u_*(k), \infty)$, with $u_*(k) \in (2.0, 3.5)$), and satisfies $I_k(\infty) := \lim_{t\to\infty} I_k(t) > 0$. Consequently, by Lemma~\ref{lem:ibp-transfer}(2) and Proposition~\ref{prop:case2-pstar}, $H_p(s)/s > \cStwo(p)$ strictly for every $p \in (2, \pstar]$ and every $s \in (0, 1/2)$.
+\end{proposition}
+
+\begin{proof}
+Once the single-sign-change property of $I_k$ is established with unique zero $u_* = u_*(k) \in (2.0, 3.5)$, for every $p \in (2, \pstar)$ the function $u \mapsto (u/u_*)^{\pstar - p} - 1$ has the exact same strict sign as $I_k(u)$ on $(0, u_*) \cup (u_*, \infty)$, so \eqref{eq:lower-ibp} and Proposition~\ref{prop:case2-pstar} immediately give
+\[
+A_p\left(\frac{H_p(s)}{s} - \cStwo(p)\right)
+= (p - 2)\int_0^\infty I_k(u) u^{-(p-2)-1}\,du
+> \frac{p - 2}{\pstar - 2}\,u_*^{\pstar - p}\,A_{\pstar}\left(\frac{H_{\pstar}(s)}{s} - \cstar\right) > 0.
+\]
+To certify the single sign change of $I_k$ and $I_k(\infty) > 0$ uniformly across $s \in (0, 1/2)$, we partition $(0, \infty)$ into three $t$-zones (Backend~A, Subchecks \texttt{A4-Zone1}--\texttt{A4-Zone3c}, 68s total):
+\begin{itemize}
+\item \textbf{Zone 1 ($t \in (0, 2.0]$, \texttt{A4-Zone1}):} Writing $u = \sqrt{s}\,t \in (0, \sqrt{2}]$, $A(u) = -\log\cos u - u^2/2$, and $B(u) = \log\cos u + \frac{1}{2}u\tan u$, we have $\operatorname{sgn}(\partial_s g_{1/s}(t)) = \operatorname{sgn}(1 + k B(u) - e^{k A(u)})$. Because $k \mapsto e^{k A(u)} - 1 - k B(u)$ is strictly convex and vanishes at $k = 0$, positivity for all $k = 1/s \le 4/u^2$ (i.e., $t \le 2$) reduces to the single 1D endpoint $1 + \frac{4}{u^2}B(u) - e^{(4/u^2)A(u)} > 0$ on $(0, \sqrt{2}]$ (the underlying discrete convexity endpoint implication is formalized over $\Z$ in Lean~4, \texttt{zone1\_convexity\_endpoint}). This holds analytically on $(0, 0.5]$ and is certified on $[0.5, \sqrt{2}]$ in 1{,}418 1D boxes ($\min \ge 1.295 \times 10^{-6}$). Hence $\partial_s g_{1/s}(t) > 0$, so $g_k(t) < g_2(t)$ on $(0, 2.0]$, and $I_k(t)$ is strictly negative and strictly decreasing on $(0, 2.0]$.
+\item \textbf{Zone 2 ($t \in [2.0, 3.5]$, \texttt{A4-Zone2a}--\texttt{A4-Zone2b}):} We partition the closed rectangle $[0, 1/2] \times [2.0, 3.5]$ into four gapless closed subrectangles sharing the exact seams $s = 0.44$, $t = 2.24$ (on $[0, 0.44]$), and $t = 2.15$ (on $[0.44, 0.50]$), and bisect each parent box $[a, b] \times [c, d]$ exclusively along exact midpoints into closed halves so that union coverage is exact across every seam and up to both endpoints $s = 0$ and $s = 1/2$. Extending $g_{1/s}(t)$ smoothly to $s = 0$ ($k \to \infty$) via \eqref{eq:s0-limit} and handling the $0/0$ boundary $s \to 1/2^-$ via the exact MVT derivative enclosures \eqref{eq:s12-dgds}--\eqref{eq:s12-d2gdsdt} in Appendix~\ref{app:a4}, outward-rounded 2D interval certification establishes $\frac{\partial}{\partial t}\bigl[\frac{g_{1/s}(t) - g_2(t)}{1/2 - s}\bigr] > 0$ on $([0, 0.44] \times [2.0, 2.24]) \cup ([0.44, 0.50] \times [2.0, 2.15])$ (\texttt{A4-Zone2a}, 3{,}278 boxes, $\min \ge 6.051 \times 10^{-5}$) and $\frac{g_{1/s}(t) - g_2(t)}{1/2 - s} > 0$ on $([0, 0.44] \times [2.24, 3.5]) \cup ([0.44, 0.50] \times [2.15, 3.5])$ (\texttt{A4-Zone2b}, 1{,}796 boxes, $\min \ge 9.787 \times 10^{-6}$). Thus for every $s \in (0, 1/2)$, $g_{1/s} - g_2$ is negative at $t = 2.0$ (Zone~1), strictly increasing on $[2.0, t_{\mathrm{seam}}(s)]$ (where $t_{\mathrm{seam}}(s) = 2.24$ for $s \le 0.44$ and $2.15$ for $s > 0.44$), and strictly positive on $[t_{\mathrm{seam}}(s), 3.5]$, hence has a unique zero in $(2.0, t_{\mathrm{seam}}(s))$. Consequently, $I_k$ transitions from strictly decreasing to strictly increasing once on $(0, 3.5]$; together with $I_k(3.5) > 0$ from Zone~3, this proves that $I_k$ has a unique zero $u_*(k) \in (2.0, 3.5)$ on $(0, 3.5]$.
+\item \textbf{Zone 3 ($t \in [3.5, \infty)$):} Split into three $s$-regimes certifying $I_k(t) > 0$ for all $t \ge 3.5$ and $I_k(\infty) > 0$:
+  \begin{enumerate}
+  \item \emph{$s \in (0, 0.05]$ (\texttt{A4-Zone3a}, 13 boxes):} On $[3.5, 7.0]$, $g_k > 0$ implies $I_k(t) \ge I_k(3.5) - \int_{3.5}^7 2 e^{-u^2/2} u^{-3}\,du > 0$ (since $I_k(3.5) \ge 6.316 \times 10^{-4}$), and at $t = 7.0$ we certify $I_k(7.0) \ge 0.03771$, strictly exceeding the $k \ge 20$ cosine-peak tail bound \eqref{eq:zone3a-peak} ($\le 0.02628$) plus the Gaussian tail on $[3.5, \infty)$ ($\le 2\cdot 3.5^{-4} e^{-3.5^2/2} < 3\times 10^{-5}$).
+  \item \emph{$s \in [0.05, 0.35]$ (\texttt{A4-Zone3b}, 43 boxes):} Integrating the exact $\sigma$-derivative of $I_{1/\sigma}(t)$ over $\sigma \in [s, 1/2]$ and integrating by parts once in $v$ (Appendix~\ref{app:a4}) yields the elementary tail lower bound
+  \[
+  I_{1/s}(t) \ge I_{1/s}(T) - \frac{1/2 - s}{s T^2} \qquad (\forall t \ge T),
+  \]
+  which with midpoint-slope marching to $T \in \{15, 20\}$ certifies $I_{1/s}(t) \ge 2.236 \times 10^{-4} > 0$ for all $t \ge 3.5$ and hence $I_{1/s}(\infty) \ge 2.236 \times 10^{-4} > 0$.
+  \item \emph{$s \in [0.35, 1/2)$ (\texttt{A4-Zone3c}, 67 boxes):} For $\sigma \in [0.35, 1/2]$, define $J(\sigma, t) := -\frac{\partial}{\partial\sigma} I_{1/\sigma}(t)$, so $I_{1/s}(t)/(1/2 - s)$ equals $\frac{1}{1/2 - s}\int_s^{1/2} J(\sigma, t)\,d\sigma$. Integrating the $\tan(\sqrt{\sigma}\,v)$ term by parts yields the exact zero-tail-error monotonicity decomposition
+  \[
+  J(\sigma, t) = M(\sigma, t) + \frac{|\cos(\sqrt{\sigma}\,t)|^{1/\sigma}}{2\sigma^2 t^2},
+  \]
+  where
+  \[
+  \frac{\partial}{\partial t} M(\sigma, t) = \frac{1}{\sigma^2}\Bigl(e^{-t^2/2} - \frac{1}{\sigma}|\cos(\sqrt{\sigma}\,t)|^{1/\sigma}\log|\cos(\sqrt{\sigma}\,t)|\Bigr) t^{-3} > 0 \qquad (\forall t > 0).
+  \]
+  Because $M(\sigma, t)$ is strictly increasing for all $t > 0$ and the boundary term is nonnegative, certifying $J(\sigma, t) \ge 4.605 \times 10^{-4}$ on $[3.5, 5.5]$ and $M(\sigma, 5.5) \ge 4.605 \times 10^{-4} > 0$ proves $J(\sigma, t) \ge 4.605 \times 10^{-4} > 0$ for all $t \ge 3.5$ with zero tail error, and hence $I_{1/s}(\infty) \ge 4.605 \times 10^{-4}(1/2 - s) > 0$. \qedhere
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+% ==============================================================================
+\section{Case 3: \texorpdfstring{$s_1 \in (1/2, 1/\sqrt{2})$}{s1 in (1/2, 1/sqrt(2))} and \texorpdfstring{$q(a) < 1/2$}{q(a) < 1/2}}
+% ==============================================================================
+
+By Lemma~\ref{lem:split-amgm}, writing $\beta := 1 - s_1$ and parameterizing $s_j = \lambda \beta$ with $\lambda \in (0, 1]$, every term in the split-coordinate weighted AM--GM bound corresponds to a point $(s_1, \lambda)$ in the closed rectangle
+\[
+\calT := \bigl[1/2,\; 1/\sqrt{2}\bigr] \times [0, 1],
+\]
+with effective fourth moment $\qeff(s_1, \lambda) = s_1^2 + \lambda\beta^2 \in [1/4, 1/2 + 1/4]$ and normalized kernel
+\[
+m_{s_1, \lambda}(t) := \frac{e^{-t^2/2} - |\cos(\sqrt{s_1}\,t)|\,|\cos(\sqrt{\lambda\beta}\,t)|^{1/\lambda}}{\qeff(s_1, \lambda)},
+\]
+extended continuously to $\lambda = 0$ via $\lim_{\lambda\to 0^+} |\cos(\sqrt{\lambda\beta}\,t)|^{1/\lambda} = e^{-\beta t^2/2}$. To complete Case~3, it suffices to prove that for every $(s_1, \lambda) \in \calT \setminus \{(1/2, 1)\}$ (in fact, since $s_1 > 1/2$ in Case~3, $(1/2, 1)$ is never hit),
+\begin{equation}\label{eq:case3-goal}
+\frac{M_p(s_1, \lambda\beta)}{\qeff(s_1, \lambda)} > c_p^* \qquad (\forall p \in (2, 4)).
+\end{equation}
+
+\subsection{Upper Branch (\texorpdfstring{$p \in (\pstar, 4)$}{p in (p*, 4)}) via Single-IBP Transfer}
+
+\begin{proposition}[Case 3 Upper Branch on $\calT$]\label{prop:case3-upper}
+For every $(s_1, \lambda) \in \calT$, let $U_{s_1,\lambda}(t) := \int_0^t \bigl(m_{s_1,\lambda}(u) - g_\infty(u)\bigr) u^{-\pstar-1}\,du$. If $M_{\pstar}(s_1, \lambda\beta)/\qeff(s_1, \lambda) \ge \cstar$, then $U_{s_1,\lambda}(t) > 0$ for all $t > 0$, and consequently $M_p(s_1, \lambda\beta)/\qeff(s_1, \lambda) > \cedge(p)$ strictly for every $p \in (\pstar, 4)$.
+\end{proposition}
+
+\begin{proof}
+Set $t_0 := (12/\qeff(s_1, \lambda))^{1/4}$. For every $t \ge t_0$, we have $\frac{1}{\qeff} \le \frac{t^4}{12}$, and therefore
+\[
+m_{s_1,\lambda}(t) - g_\infty(t) \le \left(\frac{1}{\qeff} - \frac{t^4}{12}\right) e^{-t^2/2} \le 0
+\]
+pointwise on $[t_0, \infty)$ (formalized in Lean~4, theorem \texttt{case3\_upper\_branch\_past\_t0}). Consequently, $U_{s_1,\lambda}(t)$ is monotonically non-increasing on $[t_0, \infty)$ with limit $U_{s_1,\lambda}(\infty) = A_{\pstar}(M_{\pstar}/\qeff - \cstar) \ge 0$. Since $m_{s_1,\lambda}(t) - g_\infty(t) < 0$ strictly for $t > t_0$, it follows that $U_{s_1,\lambda}(t) > U_{s_1,\lambda}(\infty) \ge 0$ for all $t \ge t_0$.
+
+On $(0, t_0]$, we first note that near $t = 0^+$, $-\log(|\cos(\sqrt{s_1}\,t)|\,|\cos(\sqrt{\lambda\beta}\,t)|^{1/\lambda}) = \frac{t^2}{2} + \frac{\qeff}{12}t^4 + \frac{r_3}{45}t^6 + O(t^8)$ with $r_3 = s_1^3 + \lambda^2 \beta^3 \ge \qeff^2$ by Jensen's inequality (Lean~4 theorem \texttt{case3\_jensen\_r3\_ge\_qeff\_sq}). Thus the leading $t^6$ coefficient of $m_{s_1,\lambda}(t) - g_\infty(t)$ is strictly positive ($\frac{r_3}{45\qeff} > 0$), and moreover on $(0, 1]$ the combined $t^6$ and quadratic-$t^8$ contribution satisfies $\frac{r_3}{45\qeff}t^6 - \frac{\qeff}{288}t^8 \ge \bigl(\frac{r_3}{45\qeff} - \frac{\qeff}{288}\bigr)t^6 \ge \frac{3}{160}\qeff\,t^6 > 0$ (Lean~4 theorem \texttt{case3\_t6\_coeff\_pos}). Outward-rounded interval certification (Backend~A, Subcheck \texttt{A5-3}, 143 boxes in 5.83s) verifies $m_{s_1,\lambda} - g_\infty > 0$ on $(0, 1.10]$ and marches $U_{s_1,\lambda}(t)$ on $[1.10, t_0]$ via Lemma~\ref{lem:midpoint-slope}, certifying $\min_{(s_1,\lambda)\in\calT,\; t\in(0,t_0]} U_{s_1,\lambda}(t) \ge 5.928 \times 10^{-5} > 0$. Applying Lemma~\ref{lem:ibp-transfer}(1) concludes the proof.
+\end{proof}
+
+\subsection{Corner Decomposition on \texorpdfstring{$\calC = [0.50, 0.56] \times [0.85, 1.00]$}{C = [0.50, 0.56] x [0.85, 1.00]} and Exterior \texorpdfstring{$\calT \setminus \calC$}{T \ C}}
+
+At the unique touching point $(1/2, 1) \in \calT$, the deficit
+\[
+\Delta_p(s_1, \lambda) := M_p(s_1, \lambda\beta) - \cStwo(p)\,\qeff(s_1, \lambda)
+\]
+vanishes quadratically along $\lambda = 1$ ($\sim (s_1 - 1/2)^2$) and linearly in $1 - \lambda$. We isolate this singularity inside the corner rectangle $\calC := [0.50, 0.56] \times [0.85, 1.00]$ via the exact fundamental-theorem decomposition
+\begin{equation}\label{eq:corner-decomp}
+\Delta_p(s_1, \lambda) = \Delta_p(s_1, 1) + \int_\lambda^1 \Bigl(-\partial_{\tilde{\lambda}}\Delta_p(s_1, \tilde{\lambda})\Bigr)\,d\tilde{\lambda},
+\end{equation}
+and certify $\Delta_p > 0$ on $\calC \setminus \{(1/2, 1)\}$ and $\calT \setminus \calC$ separately across all $p \in (2, \pstar]$.
+
+\begin{proposition}[Case 3 Corner Certification on $\calC$]\label{prop:case3-corner}
+For every $p \in (2, \pstar]$:
+\begin{enumerate}
+\item \textup{(Term 1: $\lambda = 1$ edge.)} For every $s_1 = \frac{1}{2} + \delta$ with $\delta \in (0, 0.06]$, setting $x := \frac{1 - \sqrt{1 - 4\delta^2}}{2} \ge \delta^2$,
+\[
+\frac{\Delta_p(1/2 + \delta, 1)}{(p - 2)x} \ge 0.006107 > 0.
+\]
+\item \textup{(Term 2: $-\partial_\lambda \Delta_p > 0$ on $\calC$.)} For every $(s_1, \lambda) \in \calC$, $-\partial_\lambda \Delta_p(s_1, \lambda) > 0$.
+\end{enumerate}
+In particular, $\Delta_p(s_1, \lambda) > 0$ for all $(s_1, \lambda) \in \calC \setminus \{(1/2, 1)\}$ and all $p \in (2, \pstar]$, and
+\[
+\liminf_{p\to 2^+} \frac{\Delta_p(s_1, \lambda)}{(p-2)/2} \ge 0.01221\,\delta^2 > 0
+\]
+whenever $s_1 \in (0.50, 0.56]$.
+\end{proposition}
+
+\begin{proof}
+\textbf{Part 1 ($\lambda = 1$, Subcheck \texttt{A5-1}).} Let $a := (1/2 + \delta)^{1/2}$ and $b := (1/2 - \delta)^{1/2}$, so $(a + b)^2 = 1 + 2ab = 2(1 - x)$ and $(a - b)^2 = 1 - 2ab = 2x$, with $2\delta^2 \le 2x$ (Lean~4 theorem \texttt{corner\_two\_delta\_sq\_le\_two\_x}). By Lemma~\ref{lem:fourier},
+\begin{align*}
+M_p(s_1, 1 - s_1) &= \bigl(\mu_p - \E|a\varepsilon_1 + b\varepsilon_2|^p\bigr) - E_p(\delta), \\
+E_p(\delta) &:= \frac{2}{A_p}\int_{\{\cos(at)\cos(bt) < 0\}} |\cos(at)\cos(bt)|\, t^{-p-1}\,dt.
+\end{align*}
+Since $\E|a\varepsilon_1 + b\varepsilon_2|^p = 2^{p/2-1}((1-x)^{p/2} + x^{p/2})$, $\qeff(s_1, 1) = \frac{1}{2} + 2\delta^2$, and $\mu_p - \frac{1}{2}\cStwo(p) = 2^{p/2-1}$,
+\[
+\bigl(\mu_p - \E|a\varepsilon_1 + b\varepsilon_2|^p\bigr) - \cStwo(p)\qeff(s_1, 1)
+= 2^{p/2-1} h_{p/2}(x) - 2\delta^2\cStwo(p)
+\ge 2^{p/2-1} h_{p/2}(x) - 2x\,\cStwo(p),
+\]
+where $h_{p/2}(x) := 1 - (1 - x)^{p/2} - x^{p/2}$ is strictly concave on $(0, 1)$ with $h_{p/2}(0) = 0$; hence $h_{p/2}(x)/x \ge h_{p/2}(x_0)/x_0$ for all $x \in (0, x_0]$, with $x_0 = \frac{1 - \sqrt{1 - 4(0.06)^2}}{2}$.
+
+To bound the negative-lobe integral $E_p(\delta)$, note that for any $\delta \in (0, 1/2)$ we have $a > b > 0$, and the zeros of $\cos(at)$ and $\cos(bt)$ occur at $t_m = (m - 1/2)\pi/a$ and $t_m' = (m - 1/2)\pi/b > t_m$ ($m \ge 1$), with separation $L_m := t_m' - t_m = (m - 1/2)\pi(a - b)/(ab)$. Set $M := \lfloor \frac{b}{a - b} + \frac{1}{2} \rfloor \ge 1$. For every $1 \le m \le M$, we have $(m - 1/2)(a - b) \le b$, which is algebraically equivalent to
+\[
+t_m' = \frac{(m - 1/2)\pi}{b} \le \frac{(m + 1/2)\pi}{a} = t_{m+1},
+\]
+so the intervals $(t_1, t_1'), \dots, (t_M, t_M')$ are pairwise disjoint and strictly interlaced between the zeros of $\cos(at)$ and $\cos(bt)$. Moreover, for every $1 \le m \le M$,
+\[
+b L_m = \frac{(m - 1/2)\pi(a - b)}{a} \le \frac{b}{a}\pi < \pi,
+\qquad
+a L_m = \frac{(m - 1/2)\pi(a - b)}{b} \le \pi,
+\]
+so neither $\cos(at)$ nor $\cos(bt)$ has an interior zero on $(t_m, t_m')$: hence $\{\,t \in [0, t_{M+1}] : \cos(at)\cos(bt) < 0\,\} = \bigcup_{m=1}^M (t_m, t_m')$. On each $(t_m, t_m')$, $|\cos(at)\cos(bt)| = \sin(a(t - t_m))\sin(b(t_m' - t)) \le ab(t - t_m)(t_m' - t)$, integrating to $\frac{ab}{6}L_m^3$. Summing over $m = 1, \dots, M$ and substituting $t_m = (m - 1/2)\pi/a$, $L_m = (m - 1/2)\pi(a - b)/(ab)$, and $(a - b)^2 = 2x$ gives
+\[
+E_1 \le \frac{2}{A_p}\sum_{m=1}^M t_m^{-p-1}\frac{ab}{6}L_m^3 = \frac{1}{3 A_p}\frac{a^{p-1}\pi^{2-p}}{b^2}(2x)^{3/2}\sum_{m=1}^M \bigl(m - \tfrac{1}{2}\bigr)^{2-p}.
+\]
+Because $p > 2$, $m \mapsto (m - 1/2)^{2-p}$ is strictly decreasing, and $M - 1 \le \frac{b}{a - b} - \frac{1}{2} < \frac{b}{\sqrt{2x}}$, so
+\[
+\sum_{m=1}^M \bigl(m - \tfrac{1}{2}\bigr)^{2-p} \le \bigl(\tfrac{1}{2}\bigr)^{2-p} + (M - 1)\bigl(\tfrac{3}{2}\bigr)^{2-p} \le 2^{p-2} + \frac{b}{\sqrt{2x}}\left(\frac{3}{2}\right)^{2-p}.
+\]
+Substituting this bound, using $x \le x_0$, and dividing by $x(p - 2)$ yields
+\[
+\frac{E_1}{x(p - 2)} \le \frac{2}{3(p - 2)A_p}\frac{a^{p-1}\pi^{2-p}}{b}\left(\left(\frac{3}{2}\right)^{2-p} + \frac{2^{p-2}\sqrt{2x_0}}{b}\right).
+\]
+On the remaining tail $[t_{M+1}, \infty)$, since $M > \frac{b}{a - b} - \frac{1}{2}$ implies $t_{M+1} = (M + 1/2)\pi/a > b\pi/(a(a - b)) = b\pi/(a\sqrt{2x})$, and $|\cos(at)\cos(bt)| \le 1$,
+\[
+\frac{E_2}{x(p - 2)} \le \frac{2}{p(p - 2)A_p}\left(\frac{a\sqrt{2}}{b\pi}\right)^p x_0^{p/2 - 1}.
+\]
+To certify positivity uniformly down to $p \to 2^+$ without dividing by $p - 2$, note first that $\frac{1}{(p-2)A_p} = \frac{p\mu_p}{2^{1-p/2}\Gamma(2-p/2)}$ is smooth and strictly positive on $[2, \pstar]$. For any subinterval $[p_{\mathrm{lo}}, p_{\mathrm{hi}}] \subset [2, 2.05]$ and any $p \in (p_{\mathrm{lo}}, p_{\mathrm{hi}}]$, the Mean Value Theorem on $[2, p]$ yields $\xi_1, \xi_2 \in (2, p) \subset [2, p_{\mathrm{hi}}]$ such that
+\begin{align*}
+\frac{\cStwo(p)}{p - 2} &= \mu_{\xi_1}\Bigl(\log 2 + \psi\!\left(\frac{\xi_1 + 1}{2}\right)\Bigr) - 2^{\xi_1/2 - 1}\log 2, \\
+\frac{h_{p/2}(x_0)}{x_0(p - 2)} &= -\frac{1}{2x_0}\Bigl((1 - x_0)^{\xi_2/2}\log(1 - x_0) + x_0^{\xi_2/2}\log x_0\Bigr).
+\end{align*}
+Because $\psi$ is strictly increasing and concave on $(0, \infty)$ ($\psi' = \psi_1 > 0$, $\psi'' = \psi_2 < 0$), we enclose $\psi((\xi_1 + 1)/2)$ rigorously over $\xi_1 \in [2, p_{\mathrm{hi}}]$ by
+\[
+\psi(3/2) \le \psi\!\left(\frac{\xi_1 + 1}{2}\right) \le \psi(3/2) + \frac{p_{\mathrm{hi}} - 2}{2}\,\psi_1(3/2),
+\qquad \psi_1(3/2) = \frac{\pi^2}{2} - 4,
+\]
+with $\psi(3/2) = 2 - \gamma - 2\ln 2$. Substituting these nonsingular interval enclosures on $[2, 2.05]$ and direct evaluation on $[2.05, \pstar]$, Backend~A (\texttt{A5-1}, 34 1D intervals in 0.03s) certifies $2^{p/2-1}\frac{h_{p/2}(x_0)}{x_0(p-2)} - \frac{2\cStwo(p)}{p-2} - \frac{E_1 + E_2}{x(p-2)} \ge 0.006107 > 0$ uniformly on $(2, \pstar]$.
+
+\textbf{Part 2 ($-\partial_\lambda \Delta_p > 0$ on $\calC$, Subcheck \texttt{A5-2}).} Differentiating $\Delta_p(s_1, \lambda)$ with respect to $\lambda$ gives $-\partial_\lambda \Delta_p(s_1, \lambda) = \frac{1}{A_p}\int_0^\infty D_{s_1,\lambda}(v) v^{-p-1}\,dv$, where (with $k = 1/\lambda$, $w_1 = \sqrt{s_1}\,v$, $w_2 = \sqrt{\lambda\beta}\,v$)
+\[
+D_{s_1,\lambda}(v) := \beta^2 g_2(v) - \frac{1}{\lambda^2}|\cos w_1|\,|\cos w_2|^k\Bigl(\log|\cos w_2| + \frac{1}{2}w_2 \tan w_2\Bigr).
+\]
+Observe that $D_{s_1,\lambda}(v) = O(v^6)$ as $v \to 0^+$. To remove the tangent singularity on $[a_{\mathrm{split}}, \infty)$ ($a_{\mathrm{split}} = 2.00$), we rewrite the product derivative using the symmetrized identity
+\[
+-\frac{1}{2\lambda^2}|\cos w_1|\,|\cos w_2|^k w_2 \tan w_2
+= \frac{1}{4\lambda} v\,\frac{d}{dv}\bigl(|\cos w_1|\,|\cos w_2|^k\bigr) + \frac{1}{4\lambda} v\, Q_{s_1,\lambda}(v),
+\]
+where the antisymmetric remainder $Q_{s_1,\lambda}(v) := |\cos w_2|^{k-1}\operatorname{sgn}(\cos w_1)\operatorname{sgn}(\cos w_2)\bigl(\sqrt{s_1}\sin(w_1 - w_2) + (\sqrt{s_1} - k\sqrt{\lambda\beta})\cos(w_1)\sin(w_2)\bigr)$ is uniformly bounded and free of $\tan$. Integrating the total derivative by parts against $v^{-\alpha - 1}$ ($\alpha = 2$ for $I_D$ and $\alpha = \pstar$ for $D_{\pstar}$) transforms both integrals into tangent-free integrands with explicit boundary term $\frac{1}{4\lambda}|\cos w_1|\,|\cos w_2|^k v^{-\alpha}$ and the explicit tail bounds \eqref{eq:a52-dp-tail}--\eqref{eq:a52-md-tail} in Appendix~\ref{app:a5}. Using cancellation-free Taylor series for $D_{s_1,\lambda}$ and $D'_{s_1,\lambda}$ on $[0, 1.25]$, Lemma~\ref{lem:midpoint-slope} with 4$\times$ adaptive zero-crossing sub-stepping on $[2.00, T]$, and Lemma~\ref{lem:ibp-transfer}(2), Backend~A (\texttt{A5-2}, 212 boxes in 39.9s) certifies $D_{\pstar} > 0$, $I_D(u) > 0$ on $[3.5, \infty)$, and $R_D(t) > 0$ on $(0, 3.5]$ across all of $\calC$ ($\min \ge 6.408 \times 10^{-6}$).
+\end{proof}
+
+\begin{proposition}[Case 3 Exterior Certification on $\calT \setminus \calC$]\label{prop:case3-ext}
+Define $\calT \setminus \calC := ([0.50, 1/\sqrt{2}] \times [0, 0.85]) \cup ([0.56, 1/\sqrt{2}] \times [0.85, 1.00])$. For every $(s_1, \lambda) \in \calT \setminus \calC$ and every $p \in (2, \pstar]$, we have $M_p(s_1, \lambda\beta)/\qeff(s_1, \lambda) > \cStwo(p)$, and moreover
+\[
+I_{s_1,\lambda}(\infty) := \int_0^\infty \bigl(m_{s_1,\lambda}(v) - g_2(v)\bigr) v^{-3}\,dv > 0.
+\]
+\end{proposition}
+
+\begin{proof}
+For each 2D box in $\calT \setminus \calC$ (splitting off the tiny-$\lambda$ strip $\lambda \in [0, 0.004]$ where $\sqrt{\lambda\beta}\,t < 0.95$ throughout $[0, 18]$ so no $1/\lambda$ division ever occurs), Backend~A (\texttt{A5-4}, 4{,}052 boxes in 639.5s) simultaneously certifies in one pass via cancellation-free Taylor with midpoint-slope integration on $[0.25, 1.10]$, midpoint-slope integration with 4$\times$ adaptive zero-crossing sub-stepping on $[1.10, 18.0]$ (with early tail closure at $T = 10.0$), and the explicit analytical tail bounds \eqref{eq:a54-mp-tail}--\eqref{eq:a54-i-tail} of Appendix~\ref{app:a5} that: (i) $M_{\pstar}(s_1, \lambda\beta)/\qeff(s_1, \lambda) > \cstar$, (ii) $I_{s_1,\lambda}(u) > 0$ for all $u \ge 3.8$ with $I_{s_1,\lambda}(\infty) > 0$, and (iii) $R_{s_1,\lambda}(t) > 0$ for all $t \in (0, 3.8]$ ($\min \ge 1.406 \times 10^{-8}$). By Lemma~\ref{lem:ibp-transfer}(2), this proves $M_p(s_1, \lambda\beta)/\qeff(s_1, \lambda) > \cStwo(p)$ strictly for all $p \in (2, \pstar]$.
+\end{proof}
+
+% ==============================================================================
+\section{Proofs of Main Theorem, Corollaries, and Bifurcation Proposition}\label{sec:proofs}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bound $c_p^* \le \min(\cStwo(p), \cedge(p))$ follows immediately from evaluating \eqref{eq:cpstar-def} at $S_2$ and taking the Edgeworth limit along $S_n$ (Lemma~\ref{lem:edgeworth}), while Proposition~\ref{prop:pstar-unique} identifies the unique crossover $\pstar \in (2, 4)$ solving \eqref{eq:pstar-eq}.
+
+For the matching lower bound and complete extremizer classification, let $a \in \R^n$ with $\|a\|_2 = 1$ and $s_1 \ge \dots \ge s_n > 0$:
+\begin{itemize}
+\item \textbf{Case 1 ($q(a) \ge 1/2$, including all $s_1 \ge 1/\sqrt{2}$):} By Proposition~\ref{prop:case1}, $(\mu_p - \E|S_a|^p)/q(a) \ge \cStwo(p) \ge c_p^*$, with equality if and only if $p \le \pstar$ and $S_a \overset{d}{=} S_2$.
+\item \textbf{Case 2 ($s_1 \le 1/2$):} By Lemma~\ref{lem:case2-amgm}, $\mu_p - \E|S_a|^p \ge \sum_{i=1}^n s_i^2 \frac{H_p(s_i)}{s_i}$. On $p \in (2, \pstar]$, Proposition~\ref{prop:case2-lower} gives $H_p(s)/s > \cStwo(p) = c_p^*$ for all $s \in (0, 1/2)$ and $H_p(1/2)/(1/2) = \cStwo(p)$, so equality holds if and only if every $s_i = 1/2$, i.e., $S_a \overset{d}{=} S_2$. On $p \in (\pstar, 4)$, Proposition~\ref{prop:case2-pstar} and Theorem~\ref{thm:case2-upper} give $H_p(s)/s > \cedge(p) = c_p^*$ \emph{strictly} for every $s \in (0, 1/2]$, so $\mu_p - \E|S_a|^p > \cedge(p) q(a)$ strictly for every finite $a$ in Case~2.
+\item \textbf{Case 3 ($s_1 \in (1/2, 1/\sqrt{2})$ and $q(a) < 1/2$):} Here $n \ge 2$ and every pair $(s_1, \lambda_j) \in \calT \setminus \{(1/2, 1)\}$ since $s_1 > 1/2$. On $p \in (2, \pstar]$, Propositions~\ref{prop:case3-corner} and \ref{prop:case3-ext} give $M_p(s_1, s_j) > \cStwo(p)\qeff(s_1, s_j)$ strictly for every $j = 2, \dots, n$; on $p \in (\pstar, 4)$, Propositions~\ref{prop:case3-corner}, \ref{prop:case3-ext} (at $p = \pstar$) and Proposition~\ref{prop:case3-upper} give $M_p(s_1, s_j) > \cedge(p)\qeff(s_1, s_j)$ strictly for every $j$. Summing over $j$ with weights $\lambda_j$ via Lemma~\ref{lem:split-amgm} yields $\mu_p - \E|S_a|^p > c_p^* q(a)$ strictly for every $a$ in Case~3 and every $p \in (2, 4)$.
+\end{itemize}
+This completes the proof of \eqref{eq:main-formula} and the three-part classification of extremizers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:entropy}]
+Since $\E G^2 = \E S_a^2 = 1$, dividing $\mu_p - \E|S_a|^p \ge 2(\mu_p - 2^{p/2-1}) q(a)$ (Theorem~\ref{thm:main} on $(2, \pstar]$) by $(p - 2)/2 > 0$ and letting $p \to 2^+$ yields \eqref{eq:entropy-stability}, because
+\[
+\left.\frac{d}{d(p/2)}\mu_p\right|_{p=2} = \E[G^2 \log G^2] = \log 2 + \psi(3/2),
+\qquad
+\left.\frac{d}{d(p/2)} 2^{p/2-1}\right|_{p=2} = \log 2,
+\]
+and $\psi(3/2) = 2 - \gamma - 2\ln 2$. Equality holds at $S_2$ since $S_2^2 \in \{0, 2\}$ with probability $1/2$ each, giving $\E[S_2^2 \log S_2^2] = \log 2$ and $(\E[G^2\log G^2] - \log 2)/(1/2) = 2\psi(3/2)$.
+
+To prove uniqueness of $S_2$, we check all three regimes strictly at $p \to 2^+$:
+\begin{itemize}
+\item \textbf{Case 1 ($q \ge 1/2$):} Define the tilted probability measure $d\mathbb{Q} := S_a^2\,d\mathbb{P}$. By Jensen's inequality for the strictly concave logarithm, $\E[S_a^2 \log S_a^2] = \E_{\mathbb{Q}}[\log S_a^2] \le \log(\E_{\mathbb{Q}}[S_a^2]) = \log(\E S_a^4) = \log(3 - 2q)$, with equality iff $S_a^2 \in \{0, 3 - 2q\}$ a.s. The function $g_2(q) := \E[G^2\log G^2] - \log(3 - 2q)$ satisfies $g_2''(q) = 4/(3 - 2q)^2 > 0$ and $g_2(0) = 2 - \gamma - \ln 6 < -0.36 < 0$, so $g_2(q)/q$ is strictly increasing on $(0, 1]$. Thus for $q > 1/2$, $(\E[G^2\log G^2] - \E[S_a^2\log S_a^2])/q \ge g_2(q)/q > g_2(1/2)/(1/2) = 2\psi(3/2)$, while at $q = 1/2$ equality forces $S_a^2 \in \{0, 2\}$ a.s., i.e., $S_a \overset{d}{=} S_2$.
+\item \textbf{Case 2 ($s_1 \le 1/2$, $S_a \not\overset{d}{=} S_2$):} Passing to the limit $p \to 2^+$ in Lemma~\ref{lem:case2-amgm} via \eqref{eq:p2-limit} gives
+\[
+\E[G^2\log G^2] - \E[S_a^2\log S_a^2] - 2\psi(3/2) q(a) \ge 4\sum_{i=1}^n s_i^2 I_{1/s_i}(\infty) > 0,
+\]
+since at least one $s_i < 1/2$ and $I_{1/s}(\infty) > 0$ strictly for every $s \in (0, 1/2)$ by Proposition~\ref{prop:case2-lower}.
+\item \textbf{Case 3 ($s_1 \in (1/2, 1/\sqrt{2})$, $q < 1/2$):} Passing to $p \to 2^+$ in Lemma~\ref{lem:split-amgm}, every pair $(s_1, \lambda_j) \in \calT \setminus \calC$ has strict limit excess $4\qeff(s_1, \lambda_j) I_{s_1,\lambda_j}(\infty) > 0$ by \eqref{eq:p2-limit} and Proposition~\ref{prop:case3-ext}, while every pair $(s_1, \lambda_j) \in \calC$ (where $\delta = s_1 - 1/2 > 0$) has strict limit excess $\ge 0.01221\,\delta^2 > 0$ by Proposition~\ref{prop:case3-corner}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lp-norm}]
+Since $x \mapsto x^{1/p}$ is concave on $[0, \infty)$ for $p > 1$, for $0 \le x \le \mu_p$ we have $\mu_p^{1/p} - x^{1/p} \ge \frac{1}{p}\mu_p^{1/p - 1}(\mu_p - x)$. Applying this to $x = \E|S_a|^p \le \mu_p$ and invoking Theorem~\ref{thm:main} yields \eqref{eq:lp-norm}. For $p \in [\pstar, 4)$, substituting $c_p^* = \frac{p(p-2)}{12}\mu_p$ gives $\frac{p-2}{12}\mu_p^{1/p}$, and along $S_n$ we have $\|G\|_p - \|S_n\|_p = \frac{1}{p}\mu_p^{1/p - 1}(\mu_p - \E|S_n|^p) + O(n^{-2}) = \frac{p-2}{12}\mu_p^{1/p} q(S_n) + o(q(S_n))$ by Lemma~\ref{lem:edgeworth}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bifurcation}]
+Write $k = 1/s \to \infty$, so that
+\[
+\frac{H_p(s)}{s} = \frac{1}{A_p}\int_0^\infty k\bigl(e^{-t^2/2} - |\cos(t/\sqrt{k})|^k\bigr) t^{-p-1}\,dt,
+\]
+and split the integral at $t = \frac{\pi\sqrt{k}}{2}$.
+
+On the central lobe $[0, \pi\sqrt{k}/2]$, split at $t = k^{1/8}$. For $t \in [0, k^{1/8}]$, we have $u = t/\sqrt{k} \le k^{-3/8} \to 0$, so $y := k(-\log\cos u - u^2/2) = \frac{t^4}{12k} + \frac{t^6}{45k^2} + O(t^8/k^3) = O(k^{-1/2})$ uniformly, whence $1 - e^{-y} = y - \frac{1}{2}y^2 + O(y^3)$ gives uniformly on $[0, k^{1/8}]$:
+\[
+k\bigl(e^{-t^2/2} - \cos^k(t/\sqrt{k})\bigr) = e^{-t^2/2}\left[\frac{t^4}{12} + \frac{1}{k}\left(\frac{t^6}{45} - \frac{t^8}{288}\right) + O\!\left(\frac{t^8 + t^{12}}{k^2}\right)\right].
+\]
+On $[k^{1/8}, \pi\sqrt{k}/2]$, $0 \le e^{-t^2/2} - \cos^k(t/\sqrt{k}) \le e^{-t^2/2}$, so the integral of both the integrand and the polynomial approximation over $[k^{1/8}, \infty)$ is $O(k\,e^{-k^{1/4}/2}) = O(k^{-2})$. Integrating against $A_p^{-1} t^{-p-1}$ on $(0, \infty)$ via $\frac{1}{A_p}\int_0^\infty t^{2m} e^{-t^2/2} t^{-p-1}\,dt = 2^{m-2}\frac{\Gamma(m - p/2)}{\Gamma(2 - p/2)} p(p-2)\mu_p$ gives $m=2 \mapsto \cedge(p)$, $m=3 \mapsto (4-p)p(p-2)\mu_p$, and $m=4 \mapsto (6-p)(4-p)p(p-2)\mu_p$. Combining $\frac{1}{45} - \frac{6-p}{288} = \frac{5p + 2}{1440}$ yields
+\[
+I_{\mathrm{central}} = \cedge(p) + \frac{p(p-2)(4-p)(5p+2)}{1440}\mu_p\,s + O(s^2) = \cedge(p) + C_1(p)\,s + O(s^2).
+\]
+On the outer lobes $[\pi\sqrt{k}/2, \infty)$, the Gaussian tail is $O(k e^{-\pi^2 k/8})$. For the $m$-th cosine lobe ($m \ge 1$) with $k \ge 16$, set $t = m\pi\sqrt{k} + y$ ($y \in [-\frac{\pi\sqrt{k}}{2}, \frac{\pi\sqrt{k}}{2}]$) and split at $|y| = k^{1/8}$. On $|y| \le k^{1/8}$, we have $|u| = |y|/\sqrt{k} \le k^{-3/8} \le 1$, so $0 \le -\log\cos u - u^2/2 \le u^4/6$ and $0 \le 1 - e^{-z} \le z$ yield $\cos^k(y/\sqrt{k}) = e^{-y^2/2} + r_k(y)$ with $r_k$ even and $|r_k(y)| \le \frac{y^4}{6k} e^{-y^2/2}$. Simultaneously, setting $\eta := y/(m\pi\sqrt{k})$ gives $|\eta| \le k^{-3/8}/\pi \le 1/2$ uniformly for all $m \ge 1$, so Taylor's theorem with Lagrange remainder yields
+\[
+(m\pi\sqrt{k} + y)^{-p-1} = (m\pi\sqrt{k})^{-p-1}\left(1 - \frac{(p+1)y}{m\pi\sqrt{k}} + \rho_{m,k}(y)\right),
+\qquad
+|\rho_{m,k}(y)| \le \frac{C_p y^2}{m^2 k} \le \frac{C_p y^2}{k},
+\]
+with $C_p := \frac{(p+1)(p+2)}{2\pi^2} 2^{p+3}$ completely independent of $m$ and $k$. Multiplying $(e^{-y^2/2} + r_k(y))$ by $(1 - \frac{(p+1)y}{m\pi\sqrt{k}} + \rho_{m,k}(y))$, the entire odd term $-(e^{-y^2/2} + r_k(y))\frac{(p+1)y}{m\pi\sqrt{k}}$ integrates to zero by symmetry, while all remaining error terms (including the cross term $r_k(y)\rho_{m,k}(y)$) satisfy uniformly in $m \ge 1$ and $k \ge 16$:
+\[
+\bigl|r_k(y) + e^{-y^2/2}\rho_{m,k}(y) + r_k(y)\rho_{m,k}(y)\bigr|
+\le \frac{1}{k}\left(\frac{y^4}{6} + C_p y^2 + \frac{C_p y^6}{6 \cdot 16}\right) e^{-y^2/2},
+\]
+whose integral over $|y| \le k^{1/8}$ is bounded by $C_p'/k$ with $C_p'$ independent of $m$ and $k$. On the complementary lobe tails $|y| \in [k^{1/8}, \frac{\pi\sqrt{k}}{2}]$, $\cos^k(y/\sqrt{k}) \le e^{-y^2/2} \le e^{-k^{1/4}/2}$ and $(m\pi\sqrt{k} + y)^{-p-1} \le 2^{p+1}(m\pi\sqrt{k})^{-p-1}$ uniformly in $m \ge 1$, contributing at most $2^{p+1}\pi\sqrt{k}\,e^{-k^{1/4}/2}(m\pi\sqrt{k})^{-p-1}$, while $\int_{|y|>k^{1/8}} e^{-y^2/2}\,dy \le 2 e^{-k^{1/4}/2}$. Hence every $m$-th lobe integrates to $(m\pi\sqrt{k})^{-p-1}(\sqrt{2\pi} + E_{m,k})$ with $|E_{m,k}| \le C_p''/k$ uniformly for all $m \ge 1$ and $k \ge 16$. Summing over $m \ge 1$ (which converges since $\sum_{m=1}^\infty m^{-p-1} = \zeta(p+1) < \infty$) gives
+\begin{align*}
+I_{\mathrm{outer}} &= -\frac{k}{A_p}\sum_{m=1}^\infty \frac{\sqrt{2\pi} + O(k^{-1})}{(m\pi\sqrt{k})^{p+1}} \\
+&= -\frac{\sqrt{2/\pi}\,\zeta(p+1)}{\pi^p A_p}\,s^{(p-1)/2} + O\!\left(s^{(p+1)/2}\right)
+= -C_2(p)\,s^{(p-1)/2} + O\!\left(s^{(p+1)/2}\right).
+\end{align*}
+Adding $I_{\mathrm{central}} + I_{\mathrm{outer}}$ proves \eqref{eq:kernel-asymp}. At $p = 3$, using $\mu_3 = 2\sqrt{2/\pi}$, $A_3 = \pi/12$, and $\zeta(4) = \pi^4/90$, we obtain $C_1(3) = \frac{51}{1440}\cdot 2\sqrt{\frac{2}{\pi}} = \frac{17\sqrt{2}}{240\sqrt{\pi}}$ and $C_2(3) = \frac{\sqrt{2/\pi}\cdot(\pi^4/90)}{\pi^3\cdot(\pi/12)} = \frac{2}{15}\sqrt{\frac{2}{\pi}} = \frac{32\sqrt{2}}{240\sqrt{\pi}}$, whence $C_1(3) - C_2(3) = -\frac{\sqrt{2}}{16\sqrt{\pi}} < 0$ (formalized in Lean~4, theorem \texttt{p3\_kernel\_bifurcation\_exact}).
+\end{proof}
+
+% ==============================================================================
+\section{Independent Multi-Backend Verification Architecture}\label{sec:verification}
+% ==============================================================================
+
+To delineate precisely which components of the proof are purely analytic and which rely on computer-assisted interval certification, all computational artifacts, certificates, and tests are archived in the public MIT repository \url{https://github.com/lluiseriksson/rademacher-gaussian-stability-24} across three clearly scoped backends:
+\begin{itemize}
+\item \textbf{Backend A (\texttt{verify\_mpmath\_iv.py}, outward-rounded quadrature-free \texttt{mpmath.iv}):} Carries out the decisive computer-assisted integral certifications (Propositions~\ref{prop:case2-pstar}, \ref{prop:case2-lower}, \ref{prop:case3-upper}, \ref{prop:case3-corner}, and \ref{prop:case3-ext}). No adaptive numerical quadrature (\texttt{scipy.integrate.quad}) is called; every integral bound uses exact Riemann or midpoint-slope enclosures (Lemma~\ref{lem:midpoint-slope}) in outward-rounded interval arithmetic at 20--30 decimal digits together with the explicit analytic tail bounds in Appendix~\ref{app:tails}, emitting \texttt{certificates/mpmath\_iv\_certificate.json}.
+\item \textbf{Backend B (\texttt{verify\_zero\_float.py}, pure-stdlib exact $\Q$):} Audited by Python AST inspection to contain $(0, 0, 0, 0)$ occurrences of \texttt{float} literals, \texttt{float()} casts, float-producing division, or non-stdlib imports; independently verifies $\pstar \in [3.56621916193, 3.56621916194]$ via rational Stirling--Euler--Maclaurin bounds, $2\psi(3/2) \in [0.07297994795715, 0.07297994795726]$, the exact $W(u)$ numerators $c_m$ and decay ratios, and the exact $p = 3$ bifurcation slope $-1/16$, emitting \texttt{certificates/zero\_float\_certificate.json}.
+\item \textbf{Backend C (\texttt{lean/RademacherGaussianStability.lean}, standalone \texttt{Init}-only Lean~4.36.0):} Compiles cleanly under \texttt{lean -DwarningAsError=true} with 0 warnings and 20 audited constructive lemmas (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}, 0 \texttt{Lean.ofReduceBool}). All 20 lemmas are formalized over exact integers ($\Z$) and natural numbers ($\N$) (representing rational inequalities identically after clearing positive denominators), which is why they require only Lean's built-in \texttt{Init} prelude with zero \texttt{Classical.choice} and no Mathlib dependency. We emphasize explicitly that Backend~C formalizes only supporting algebraic, series-decay, convexity, and quadrature-envelope lemmas (such as the universal $\forall m \ge 4$ decay of $W(u)$, the arbitrary-dimension identity \texttt{split\_coordinate\_q\_identity}, the Case~1 secant slope, the Case~3 Jensen and $t^6$ inequalities, $2\delta^2 \le 2x$, the $p = 3$ bifurcation arithmetic, and the midpoint-slope envelopes), and does \emph{not} formalize the transcendental Fourier integrals certified by Backend~A.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Epistemic map of proof components across Pure Analytic arguments and Backends A, B, and C.}
+\label{tab:verification}
+\begin{tabular}{@{}p{3.4cm}p{2.2cm}p{4.3cm}p{4.5cm}@{}}
+\toprule
+\textbf{Proof Component} & \textbf{Status / Scope} & \textbf{Method / Certificate} & \textbf{Certified Margin / Audit} \\
+\midrule
+Uniqueness of $\pstar \in (2, 4)$ (Prop.~\ref{prop:pstar-unique}) & Pure Analytic + B, C & $\Phi'''(p) < 0$ on $[2, 4]$; rational Stirling enclosure & $\pstar \in [3.5662191619374795752,$ $3.5662191619374795756]$ \\
+Case 1: $q \ge 1/2$ (Prop.~\ref{prop:case1}) & Pure Analytic + C & H\"older + strict convexity of $g_p(q)/q$ & Exact; Lean \texttt{case1\_convex\_}\texttt{slope\_strict} \\
+Case 2 Upper: $(\pstar, 4)$ (Thm.~\ref{thm:case2-upper}) & Pure Analytic + B, C & 1-sign-change via $W(u) \le -\frac{16}{225}u^8(10-3u^2) < 0$ & Universal $\forall m \ge 4$ in Lean \texttt{W\_maclaurin\_}\texttt{universal\_decay} \\
+Case 2 Base: $p = \pstar$ (Prop.~\ref{prop:case2-pstar}) & Backend A (\texttt{A3a}--\texttt{A3c}) & Asymptotic $(0,0.02]$ + 4--6-lobe $[0.02,0.38]$ + slope $[0.38,0.50]$ & 146 + 46 boxes (48.7s); $\min \ge 2.865\times 10^{-5}$, $\max d/ds \le -2.02\times 10^{-4}$ \\
+Case 2 Lower: $(2, \pstar]$ (Prop.~\ref{prop:case2-lower}) & Backend A (\texttt{A4}) & 3 zones / 6 subchecks (1-sign-change of $I_k$, $(1/2-s)/(sT^2)$ + zero-tail $M' > 0$) & 6{,}615 boxes (68s); $\min \ge 9.78\times 10^{-6}$ \\
+Case 3 Upper: $(\pstar, 4)$ (Prop.~\ref{prop:case3-upper}) & Analytic tail + Backend A (\texttt{A5-3}) & Single-IBP $U(t) > 0$ on $(0, t_0]$ + $m < g_\infty$ on $[t_0, \infty)$ & 143 boxes (5.83s); $\min U \ge 5.928\times 10^{-5}$ \\
+Case 3 Corner $\calC$ (Prop.~\ref{prop:case3-corner}) & Analytic + Backend A (\texttt{A5-1}, \texttt{A5-2}) & Concavity + disjoint lobes ($\lambda=1$); zero-$\tan$ sym-IBP on $\calC$ & 34 + 212 boxes (39.9s); $\min/(p-2) \ge 6.107\times 10^{-3}$, $\min \ge 6.408\times 10^{-6}$ \\
+Case 3 Exterior $\calT\setminus\calC$ (Prop.~\ref{prop:case3-ext}) & Backend A (\texttt{A5-4}) & Unified $M_{\pstar}$, $I(u) > 0$, $R(t) > 0$ via double-IBP & 4{,}052 boxes (639.5s); $\min \ge 1.406\times 10^{-8}$ \\
+Entropy, $L^p$-Norm, $p=3$ Bifurcation (Cor.~\ref{cor:entropy}--\ref{cor:lp-norm}, Prop.~\ref{prop:bifurcation}) & Pure Analytic + B, C & Tilted Jensen ($d\mathbb{Q}=S_a^2 d\mathbb{P}$), \eqref{eq:p2-limit}, central+lobe asymptotics & Exact $-\sqrt{2}/(16\sqrt{\pi})$; Lean \texttt{p3\_kernel\_}\texttt{bifurcation\_exact} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Interpretation of Certified Box Margins and Artifact Provenance]
+In adaptive branch-and-bound interval certification, subdivision of a box terminates as soon as its outward-rounded lower bound is strictly positive. Accordingly, a small reported minimum box margin (such as $1.406 \times 10^{-8}$ on one box of \texttt{A5-4}) reflects the adaptive stopping criterion rather than a claim about the tightness of the underlying inequality on that box. For exact reproducibility, the verified scripts in the companion repository are pinned by SHA-256 digests: \texttt{cert\_A1\_A3b.py} (\texttt{fa186010302f...}), \texttt{cert\_A3c.py} (\texttt{5fdf164642b3...}), \texttt{cert\_A4.py} (\texttt{12d68b6d2e9a...}), \texttt{cert\_A5.py} (\texttt{6a80641485bf...}), \texttt{verify\_zero\_float.py} (\texttt{cd9ada23d24e...}), and \texttt{lean/RademacherGaussianStability.lean} (\texttt{32a42465f969...}).
+\end{remark}
+
+\appendix
+\section{Explicit Analytic Remainder, Tail, and Derivative Enclosures}\label{app:tails}
+
+For full auditability directly from the manuscript, we record the exact analytic remainder bounds, tail bounds, and piecewise-smooth derivative enclosures enforced in Backend~A. Throughout Backend~A, the transcendental crossover $\pstar$ is enclosed by outward-rounded interval bisection (\texttt{A1}, 85--110 iterations on $\Phi(p) = 0$ over $[3.5, 3.6]$ at 20--45 decimal digits of precision, yielding $\pstar \in [3.56621916193747957521, 3.56621916193747957556]$ and $\cstar \in [1.04392583932860234018, 1.04392583932860234074]$ with $|\cStwo(\pstar) - \cedge(\pstar)| < 10^{-16}$), and all subsequent evaluations propagate these interval enclosures directly.
+
+\subsection{Case 2 Small-\texorpdfstring{$s$}{s} Barrier (\texttt{A3a}) and Endpoint Slope Tail (\texttt{A3c})}\label{app:a3a}
+
+For $s \in (0, s_0]$ ($s_0 = 0.02$, $k = 1/s \ge 50$) and $p = \pstar$, let $G_m := 2^{m - p/2 - 1}\Gamma(m - p/2)/A_p = A_p^{-1}\int_0^\infty t^{2m} e^{-t^2/2} t^{-p-1}\,dt$. On the central lobe $t \in [0, T]$ ($T := \frac{\pi}{2\sqrt{s}}$), writing $A(u) = -\log\cos u - \frac{u^2}{2} \ge \frac{u^4}{12} + \frac{u^6}{45}$ and setting $y_0 := \frac{t^4}{12k} + \frac{t^6}{45k^2} \le k A(t/\sqrt{k}) =: y$, monotonicity of $w \mapsto 1 - e^{-w}$ together with the elementary inequality $1 - e^{-y_0} \ge y_0 - \frac{1}{2}y_0^2$ (valid for all $y_0 \ge 0$) gives $1 - e^{-y} \ge 1 - e^{-y_0} \ge y_0 - \frac{1}{2}y_0^2$, whence
+\[
+k\bigl(e^{-t^2/2} - \cos^k(t/\sqrt{k})\bigr) - \frac{t^4}{12}e^{-t^2/2}
+\ge e^{-t^2/2}\left[s\left(\frac{t^6}{45} - \frac{t^8}{288}\right) - \frac{s^2 t^{10}}{540} - \frac{s^3 t^{12}}{4050}\right].
+\]
+Integrating on $[0, T]$ and subtracting the positive-part truncation tail on $[T, \infty)$ (using $\int_T^\infty t^{\alpha} e^{-t^2/2}\,dt \le T^{\alpha - 1} e^{-T^2/2}$ for $\alpha \le 1$, and $\int_T^\infty t^{5-p} e^{-t^2/2}\,dt \le (T^{4-p} + 2 T^{2-p}) e^{-T^2/2}$ via one integration by parts), the central lobe contributes at least $s(C_1(p) - \frac{G_5}{540}s_0 - \frac{G_6}{4050}s_0^2) - \mathrm{trunc}(s_0)$, where $C_1(p) = G_3/45 - G_4/288$ and $\mathrm{trunc}(s_0) := \frac{1}{A_p}\bigl(\frac{T_0^{2-p}}{12} + \frac{s_0}{45}(T_0^{4-p} + 2T_0^{2-p})\bigr) e^{-T_0^2/2}$ with $T_0 = \frac{\pi}{2\sqrt{s_0}}$.
+
+For the outer lobes $t \in [(m - \frac{1}{2})\pi\sqrt{k}, (m + \frac{1}{2})\pi\sqrt{k}]$ ($m \ge 1$), set $t = m\pi\sqrt{k} + y$ ($|y| \le \frac{\pi}{2}\sqrt{k}$) and split at $|y| = r\sqrt{k}$ ($r = 1/2$). On $|y| \le r\sqrt{k}$, $t \ge (m\pi - r)\sqrt{k}$ and $\cos^k(y/\sqrt{k}) \le e^{-y^2/2}$, so the integral of $k|\cos(t/\sqrt{k})|^k t^{-p-1}$ is at most $k (m\pi - r)^{-p-1} k^{-(p+1)/2}\sqrt{2\pi}$. On $r\sqrt{k} \le |y| \le \frac{\pi}{2}\sqrt{k}$, $t \ge (m - \frac{1}{2})\pi\sqrt{k}$ and $|\cos(y/\sqrt{k})|^k \le e^{-k r^2/2}$, contributing at most $k(\pi - 2r)\sqrt{k}\,e^{-k r^2/2}((m - \frac{1}{2})\pi\sqrt{k})^{-p-1}$. Summing $m = 1, \dots, 120$ explicitly and bounding the tail sums by $\sum_{m=121}^\infty (m\pi - r)^{-p-1} \le \int_{120}^\infty (x\pi - r)^{-p-1}\,dx = \frac{(120\pi - r)^{-p}}{p\pi}$ (and analogously for $(m - \frac{1}{2})\pi$) yields on $(0, s_0]$:
+\begin{align*}
+\frac{H_p(s)/s - \cedge(p)}{s}
+&\ge C_1(p) - \frac{G_5}{540}s_0 - \frac{G_6}{4050}s_0^2 \\
+&\quad - C_{\mathrm{peak}}\, s_0^{(p-3)/2} - C_{\mathrm{flat}}\, s_0^{p/2 - 2} e^{-r^2/(2s_0)} - \frac{\mathrm{trunc}(s_0)}{s_0},
+\end{align*}
+where
+\begin{align*}
+C_{\mathrm{peak}} &:= \frac{\sqrt{2\pi}}{A_p}\left(\sum_{m=1}^{120}\bigl(m\pi - r\bigr)^{-p-1} + \frac{(120\pi - r)^{-p}}{p\pi}\right), \\
+C_{\mathrm{flat}} &:= \frac{\pi - 2r}{A_p}\left(\sum_{m=1}^{120}\bigl((m - \tfrac{1}{2})\pi\bigr)^{-p-1} + \frac{(119.5\pi)^{-p}}{p\pi}\right).
+\end{align*}
+Outward-rounded evaluation in \texttt{A3a} certifies that the right-hand side is $\ge 0.014415 > 0$.
+
+For \texttt{A3b} on $[s_{\mathrm{lo}}, s_{\mathrm{hi}}] \subset [0.02, 0.38]$, set $t_0(s) := \frac{\pi}{2\sqrt{s}} \in [t_{\mathrm{zero,hi}}, t_{\mathrm{zero,lo}}]$ with $t_{\mathrm{zero,hi}} := \frac{\pi}{2\sqrt{s_{\mathrm{hi}}}}$, $t_{\mathrm{zero,lo}} := \frac{\pi}{2\sqrt{s_{\mathrm{lo}}}}$, and $t_{\mathrm{mid}} := \min(5.5, t_{\mathrm{zero,hi}})$. On $[0, 0.20]$, the small-$t$ lower bound $s_{\mathrm{lo}}(\frac{t^{6-p}}{45(6-p)} - \frac{7 t^{8-p}}{480(8-p)}) - \frac{s_{\mathrm{hi}}^2 t^{10-p}}{540(10-p)} - \frac{s_{\mathrm{hi}}^3 t^{12-p}}{4050(12-p)}$ is evaluated directly; on $[0.20, t_{\mathrm{mid}}]$, Lemma~\ref{lem:midpoint-slope} integrates $(g_{1/s}(t) - g_\infty(t))t^{-p-1}$. On $[t_{\mathrm{mid}}, \infty)$, since $t \ge t_{\mathrm{zero,lo}}$ forces $t \ge t_0(s)$, the pointwise lower bound
+\[
+\frac{e^{-t^2/2} - \cos^{1/s}(\sqrt{s}\,t)\mathbf{1}_{t < t_0(s)}}{s} - \frac{t^4}{12}e^{-t^2/2}
+\ge \left(\frac{1}{s_{\mathrm{hi}}}\mathbf{1}_{t \ge t_{\mathrm{zero,lo}}} - \frac{t^4}{12}\right) e^{-t^2/2}
+\]
+holds everywhere on $[t_{\mathrm{mid}}, \infty)$; it is integrated explicitly on $[t_{\mathrm{mid}}, 6.0]$ by outward-rounded Riemann intervals (20 on $[t_{\mathrm{mid}}, \min(t_{\mathrm{zero,lo}}, 6.0)]$, 40 on $[\min(t_{\mathrm{zero,lo}}, 6.0), 6.0]$), and the remaining negative Gaussian tail on $[t_g, \infty)$ ($t_g := \max(t_{\mathrm{mid}}, 6.0)$) is bounded by $\int_{t_g}^\infty \frac{t^{3-p}}{12} e^{-t^2/2}\,dt \le \frac{t_g^{2-p}}{12} e^{-t_g^2/2}$ (since $3 - p < 1$ for $p = \pstar$). Finally, changing variables to $u = \sqrt{s}\,t$ in the outer cosine lobes and using $|\cos u|^{1/s} \le |\cos u|^{1/s_{\mathrm{hi}}}$ gives
+\begin{equation}\label{eq:a3b-tail}
+\frac{1}{s}\int_{\pi/(2\sqrt{s})}^\infty |\cos(\sqrt{s}\,t)|^{1/s} t^{-p-1}\,dt
+\le s_{\mathrm{hi}}^{p/2 - 1}\left(\sum_{m=1}^{N}\int_{(m-\frac{1}{2})\pi}^{(m+\frac{1}{2})\pi} |\cos u|^{1/s_{\mathrm{hi}}} u^{-p-1}\,du + I_{\mathrm{tail}}(N, s_{\mathrm{hi}})\right),
+\end{equation}
+where the first $N$ lobes ($N = 4$ on $[0.02, 0.32]$, $N = 6$ on $[0.32, 0.38]$) are integrated by Lemma~\ref{lem:midpoint-slope} and the remainder on $u \ge u_{\mathrm{cut}} = (N + \frac{1}{2})\pi$ is bounded by $I_{\mathrm{tail}}(N, s_{\mathrm{hi}}) := \min\!\bigl(u_{\mathrm{cut}}^{-p}/p,\; \sqrt{2\pi s_{\mathrm{hi}}}\,S_{\mathrm{peak}}^{(N)} + (\pi - 1)e^{-1/(8s_{\mathrm{hi}})} S_{\mathrm{flat}}^{(N)}\bigr)$, with $S_{\mathrm{peak}}^{(N)} = \sum_{m=N+1}^{80}(m\pi - \frac{1}{2})^{-p-1} + \frac{(80\pi - 1/2)^{-p}}{p\pi}$ and $S_{\mathrm{flat}}^{(N)} = \sum_{m=N+1}^{80}((m-\frac{1}{2})\pi)^{-p-1} + \frac{(79.5\pi)^{-p}}{p\pi}$.
+
+For \texttt{A3c}, on $[U, \infty)$ ($U = 3\pi/2$), dropping the nonpositive cosine term leaves only $(\frac{p}{2}-1 + \frac{ku^2}{2})e^{-ku^2/2} u^{-p-1}$. Using $u^{-p-1} \le U^{-p-2}u$ and $u^{1-p} \le U^{-p}u$ together with $\int_U^\infty u e^{-ku^2/2}\,du = \frac{1}{k}e^{-kU^2/2}$ yields
+\begin{equation}\label{eq:a3c-tail}
+\int_U^\infty \left(\frac{p}{2} - 1 + \frac{ku^2}{2}\right) e^{-ku^2/2} u^{-p-1}\,du
+\le \left(\frac{p/2 - 1}{k U^{p+2}} + \frac{1}{2 U^p}\right) e^{-k U^2/2}.
+\end{equation}
+
+\subsection{Case 2 Lower Branch Analytic Endpoints (\texttt{A4-Zone1}, \texttt{Zone2}, and \texttt{Zone3a}--\texttt{3b})}\label{app:a4}
+
+\textbf{Smooth $s \to 0^+$ ($k \to \infty$) enclosure of $g_{1/s}(t)$ for Zone~2:} Taking $-\log$ of Euler's infinite product $\cos u = \prod_{j=0}^\infty \bigl(1 - \frac{4u^2}{(2j+1)^2\pi^2}\bigr)$ for $|u| < \pi/2$ yields the exact Maclaurin series $-\log\cos u = \sum_{n=1}^\infty a_n u^{2n}$ with
+\[
+a_n = \frac{1}{n}\left(\frac{2}{\pi}\right)^{2n}\sum_{j=0}^\infty \frac{1}{(2j + 1)^{2n}} > 0 \qquad (\forall n \ge 1).
+\]
+Because both $1/n$ and $\sum_{j=0}^\infty (2j+1)^{-2n}$ are strictly decreasing in $n$, we have $a_{n+1}/a_n < \frac{n}{n+1}(2/\pi)^2 < (2/\pi)^2$ for every $n \ge 1$. Since $a_6 = \frac{691}{935550} < 7.39\times 10^{-4}$, for all $|u| \le 0.95$ (where $(0.95/(\pi/2))^2 < 0.366$) the tail $\sum_{n=6}^\infty a_n u^{2n}$ is bounded by $\frac{a_6}{1 - (0.95/(\pi/2))^2}u^{12} < 0.00117 u^{12} < 0.0012 u^{12}$. Hence whenever $u = \sqrt{s}\,t < 0.75$ (which covers all boxes touching $s = 0$ on $t \in [0, 3.5]$), writing $z(s, t) := \frac{t^4}{12} + \frac{s t^6}{45} + \frac{17 s^2 t^8}{2520} + \frac{31 s^3 t^{10}}{14175} + [0, 0.0012] s^4 t^{12}$ (from $-\log\cos u - \frac{u^2}{2} = s z(s, t)$) and $\phi_1(y) := (1 - e^{-y})/y$ (strictly decreasing on $[0, \infty)$ with $\phi_1(0) = 1$, enclosed on $[0, 10^{-5}]$ by $1 - y/2 \le \phi_1(y) \le 1 - y/2 + y^2/6$ via the alternating series of $e^{-y}$) gives the division-free identity
+\begin{equation}\label{eq:s0-limit}
+g_{1/s}(t) = \frac{e^{-t^2/2}(1 - e^{-s z(s, t)})}{s} = e^{-t^2/2}\,z(s, t)\,\phi_1\bigl(s\,z(s, t)\bigr),
+\end{equation}
+which extends continuously and smoothly to $s = 0$ as $g_\infty(t) = \frac{t^4}{12}e^{-t^2/2}$ with no $1/s$ division. Its $t$-derivative $\partial_t g_{1/s}(t)$ is enclosed analogously by differentiating \eqref{eq:s0-limit}.
+
+\textbf{Smooth $s \to 1/2^-$ ($0/0$ boundary) MVT derivative enclosures for Zone~2:} On $[0, 0.44]$, the denominator $1/2 - s \ge 0.06$ is bounded away from zero, so $(g_{1/s}(t) - g_2(t))/(1/2 - s)$ and its $t$-derivative are evaluated directly. On $[0.44, 0.50]$, by the Mean Value Theorem in $s$ there exist $\sigma_1, \sigma_2 \in [s, 1/2] \subset [0.44, 0.50]$ such that $\frac{g_{1/s}(t) - g_2(t)}{1/2 - s} = -\partial_\sigma g_{1/\sigma}(t)|_{\sigma=\sigma_1}$ and $\partial_t\bigl[\frac{g_{1/s}(t) - g_2(t)}{1/2 - s}\bigr] = -\partial_t\partial_\sigma g_{1/\sigma}(t)|_{\sigma=\sigma_2}$. With $k = 1/\sigma \ge 2$ and $u = \sqrt{\sigma}\,t$, direct differentiation yields the $\tan$-free identities
+\begin{equation}\label{eq:s12-dgds}
+-\partial_\sigma g_{1/\sigma}(t)
+= k^2\Bigl(e^{-t^2/2} - |\cos u|^k\bigl(1 + k\log|\cos u|\bigr) - \frac{k}{2}u|\cos u|^{k-2}\cos u\sin u\Bigr),
+\end{equation}
+and
+\begin{equation}\label{eq:s12-d2gdsdt}
+\begin{aligned}
+-\partial_t\partial_\sigma g_{1/\sigma}(t)
+&= -k^2 t e^{-t^2/2} + k^2\sqrt{\sigma}\Biggl[\frac{3k}{2}|\cos u|^{k-2}\cos u\sin u \\
+&\qquad + k^2|\cos u|^{k-2}\cos u\sin u\log|\cos u| \\
+&\qquad - \frac{k}{2}u\Bigl(|\cos u|^k - (k - 1)|\cos u|^{k-2}\sin^2 u\Bigr)\Biggr].
+\end{aligned}
+\end{equation}
+Because $k \ge 2$, $|\cos u|^{k-2} \in [0, 1]$ is bounded everywhere, and $|k|\cos u|^{k-1}\log|\cos u|| \le \frac{k}{e(k - 1)}$ vanishes continuously at $\cos u = 0$, so both \eqref{eq:s12-dgds} and \eqref{eq:s12-d2gdsdt} admit rigorous nonsingular interval enclosures across $[0.44, 0.50] \times [2.0, 3.5]$.
+
+\textbf{Small-$u$ analytic proof for Zone~1 ($u \in (0, 0.5]$):} With $k = 4/u^2$, $A(u) = -\log\cos u - u^2/2 \in [\frac{u^4}{12}, \frac{u^4}{12} + \frac{u^6}{40}]$, and $B(u) = \log\cos u + \frac{1}{2}u\tan u \ge \frac{u^4}{12} + \frac{2u^6}{45}$, we have $k A(u) \le \frac{u^2}{3} + \frac{u^4}{10} \le 0.090$ on $(0, 0.5]$, hence $e^{kA} - 1 - kA \le 0.53(kA)^2 \le 0.53(\frac{u^2}{3} + \frac{u^4}{10})^2 \le 0.068 u^4$. Meanwhile $k(B - A) \ge \frac{4}{u^2}\bigl(\frac{2}{45} - \frac{1}{40}\bigr)u^6 = \frac{7}{90}u^4 > 0.077 u^4 > 0.068 u^4$, proving $1 + k B(u) - e^{k A(u)} > 0$ for all $u \in (0, 0.5]$.
+
+\textbf{Cosine-peak tail bound for Zone~3a ($s \in (0, 0.05]$, i.e., $k \ge 20$):} Changing variables to $v = t/\sqrt{k}$ and using $|\cos v|^k \le |\cos v|^{20}$ for all $k \ge 20$ yields
+\begin{equation}\label{eq:zone3a-peak}
+\begin{aligned}
+\int_{\pi\sqrt{k}/2}^\infty k|\cos(t/\sqrt{k})|^k t^{-3}\,dt
+&= \int_{\pi/2}^\infty |\cos v|^k v^{-3}\,dv \\
+&\le \int_{\pi/2}^{9\pi/2} |\cos v|^{20} v^{-3}\,dv + \sqrt{\frac{\pi}{10}}\,S_p^{(5)} + (\pi - 1)e^{-5/2} S_f^{(5)},
+\end{aligned}
+\end{equation}
+where $S_p^{(5)} := \sum_{m=5}^{79}(m\pi - \frac{1}{2})^{-3} + \frac{(80\pi - 1/2)^{-2}}{2\pi}$ and $S_f^{(5)} := \sum_{m=5}^{79}((m - \frac{1}{2})\pi)^{-3} + \frac{(79.5\pi)^{-2}}{2\pi}$ arise from the same $r = 1/2$ peak/flat split on each lobe $m \ge 5$. Enclosing the first four lobes $[\pi/2, 9\pi/2]$ with 160 outward-rounded Riemann intervals certifies that the right-hand side of \eqref{eq:zone3a-peak} is $\le 0.02628$.
+
+\textbf{Integrated IBP tail bound for Zone~3b ($s \in [0.05, 0.35]$):} Using the exact Zone~3c identity $J(\sigma, t) = M(\sigma, t) + \frac{|\cos(\sqrt{\sigma}\,t)|^{1/\sigma}}{2\sigma^2 t^2}$ with $\partial_t M(\sigma, t) > 0$, we have for all $t \ge T$:
+\[
+J(\sigma, t) - J(\sigma, T) = \bigl(M(\sigma, t) - M(\sigma, T)\bigr) + \frac{|\cos(\sqrt{\sigma}\,t)|^{1/\sigma}}{2\sigma^2 t^2} - \frac{|\cos(\sqrt{\sigma}\,T)|^{1/\sigma}}{2\sigma^2 T^2}
+\ge -\frac{1}{2\sigma^2 T^2}.
+\]
+Integrating over $\sigma \in [s, 1/2]$ gives $I_{1/s}(t) - I_{1/s}(T) = \int_s^{1/2}(J(\sigma, t) - J(\sigma, T))\,d\sigma \ge -\frac{1}{2T^2}\bigl(\frac{1}{s} - 2\bigr) = -\frac{1/2 - s}{s T^2}$.
+
+\subsection{Case 3 Symmetrized-IBP Identity and Tail Bounds (\texttt{A5-2} and \texttt{A5-4})}\label{app:a5}
+
+\textbf{Derivation of the Corner Term~2 symmetrized-IBP identity (\texttt{A5-2}):} Write $\omega_1 := \sqrt{s_1}$, $\omega_2 := \sqrt{\lambda\beta}$, $w_1 = \omega_1 v$, $w_2 = \omega_2 v$, $k = 1/\lambda$, $\Delta\omega := |\omega_1 - \omega_2|$, and $\delta_k := |k\omega_2 - \omega_1|$. Setting $f(v) := |\cos w_1|$ and $g(v) := |\cos w_2|^k$, we have $f'(v^\pm) = -\omega_1\operatorname{sgn}(\cos w_1^\pm)\sin w_1$ and $g'(v^\pm) = -k\omega_2|\cos w_2|^{k-1}\operatorname{sgn}(\cos w_2^\pm)\sin w_2 = -\frac{w_2}{\lambda v}g(v)\tan w_2$. Using the product-rule split $f g' = \frac{1}{2}(fg)' + \frac{1}{2}(f g' - f' g)$ yields
+\[
+-\frac{1}{2\lambda^2}f(v)g(v)\,w_2\tan w_2
+= \frac{v}{2\lambda}f(v)g'(v)
+= \frac{v}{4\lambda}\frac{d}{dv}\bigl(f(v)g(v)\bigr) + \frac{v}{4\lambda}Q_{s_1,\lambda}(v),
+\]
+where
+\begin{align*}
+Q_{s_1,\lambda}(v) &:= f(v)g'(v) - f'(v)g(v) \\
+&= |\cos w_2|^{k-1}\operatorname{sgn}(\cos w_1)\operatorname{sgn}(\cos w_2)\bigl(\omega_1\sin w_1\cos w_2 - k\omega_2\cos w_1\sin w_2\bigr) \\
+&= |\cos w_2|^{k-1}\operatorname{sgn}(\cos w_1)\operatorname{sgn}(\cos w_2)\bigl(\omega_1\sin(w_1 - w_2) + (\omega_1 - k\omega_2)\cos w_1\sin w_2\bigr).
+\end{align*}
+Integrating $\frac{v}{4\lambda}(fg)' v^{-\alpha - 1}$ by parts on $[a, T]$ ($\alpha \in \{2, \pstar\}$) produces the exact tangent-free identity
+\[
+\int_a^T \frac{1}{4\lambda}v^{-\alpha}\frac{d}{dv}\bigl(f(v)g(v)\bigr)\,dv
+= \left[\frac{f(v)g(v)}{4\lambda v^\alpha}\right]_a^T + \int_a^T \frac{\alpha}{4\lambda}f(v)g(v) v^{-\alpha - 1}\,dv.
+\]
+In the resulting integrand on $[T, \infty)$, all nonnegative terms ($2\beta^2 e^{-v^2/2}$, $-k^2 f(v)g(v)\log|\cos w_2|$, and $\frac{\alpha}{4\lambda}f(v)g(v)$) are dropped for a lower bound. For $D_{\pstar}$ on $[T_p, \infty)$ ($T_p = 12.0$), using $2\beta^2\cos^2(v/\sqrt{2}) \le 2\beta^2$ and $|\sin((\omega_1 - \omega_2)v)| \le \min(1, \Delta\omega\,v)$ gives
+\begin{equation}\label{eq:a52-dp-tail}
+\mathrm{tail}_{D_{\pstar}}(T_p) \le \frac{2\beta^2}{\pstar T_p^{\pstar}} + \frac{1}{4\lambda}\left(\omega_1 \min\!\left(\frac{T_p^{-(\pstar-1)}}{\pstar - 1},\; \frac{\Delta\omega\,T_p^{-(\pstar-2)}}{\pstar - 2}\right) + \frac{\delta_k\,T_p^{-(\pstar-1)}}{\pstar - 1}\right).
+\end{equation}
+For $M_D$ ($\alpha = 2$) on $[T, \infty)$ ($T \in \{12, 48\}$), integrating $2\beta^2\cos^2(v/\sqrt{2}) v^{-3} = \beta^2(1 + \cos(\sqrt{2}\,v))v^{-3}$ by parts once yields $\int_T^\infty 2\beta^2\cos^2(v/\sqrt{2}) v^{-3}\,dv \le \beta^2(\frac{1}{2T^2} + \frac{\sqrt{2}}{T^3})$, while $\int_T^\infty \min(1, \Delta\omega\,v) v^{-2}\,dv = \tau_{\sin}(T)$ equals $\Delta\omega(1 + \log(\frac{1}{\Delta\omega\,T}))$ if $\Delta\omega\,T < 1$ and $1/T$ otherwise, giving
+\begin{equation}\label{eq:a52-md-tail}
+\mathrm{tail}_{M_D}(T) \le \beta^2\left(\frac{1}{2T^2} + \frac{\sqrt{2}}{T^3}\right) + \frac{1}{4\lambda}\left(\omega_1\,\tau_{\sin}(T) + \frac{\delta_k}{T}\right).
+\end{equation}
+
+\textbf{Exterior (\texttt{A5-4}):} On $[T, \infty)$ ($T \in \{10, 18\}$), since $m_{s_1,\lambda}(v) - g_\infty(v) \ge -\frac{1}{\qeff} - \frac{v^4}{12}e^{-v^2/2}$ and $\int_T^\infty v^{4-\pstar-1}e^{-v^2/2}\,dv \le e^{-T^2/2}$ for $T \ge 10$,
+\begin{equation}\label{eq:a54-mp-tail}
+\int_T^\infty \bigl(g_\infty(v) - m_{s_1,\lambda}(v)\bigr) v^{-\pstar-1}\,dv \le \frac{T^{-\pstar}}{\qeff\,\pstar} + \frac{e^{-T^2/2}}{12}.
+\end{equation}
+For $I_{s_1,\lambda}(t) - I_{s_1,\lambda}(T) = \int_T^t (m_{s_1,\lambda}(v) - g_2(v))v^{-3}\,dv$, drop $e^{-v^2/2}/\qeff \ge 0$ and use $|\cos(\omega_1 v)|\,|\cos(\omega_2 v)|^{1/\lambda} \le |\cos(\omega_1 v)|$. Expanding both $|\cos(\omega_1 v)|$ (mean $2/\pi$, primitive of oscillatory part bounded in magnitude by $\frac{1}{2\omega_1}$) and $2\cos^2(v/\sqrt{2}) = 1 + \cos(\sqrt{2}\,v)$ (mean $1$, primitive of oscillatory part bounded by $1/\sqrt{2}$), one integration by parts on $[T, t]$ together with $\int_T^\infty 2 e^{-v^2/2} v^{-3}\,dv \le 2 e^{-T^2/2}/T^4$ yields
+\begin{equation}\label{eq:a54-i-tail}
+I_{s_1,\lambda}(T) - I_{s_1,\lambda}(t) \le \frac{\max\!\bigl(0,\; \frac{2}{\pi\qeff} - 1\bigr)}{2T^2} + \frac{\sqrt{2} + \frac{1}{2\qeff\sqrt{s_1}}}{T^3} + \frac{2 e^{-T^2/2}}{T^4} \qquad (\forall t \ge T).
+\end{equation}
+
+\subsection{Piecewise-Smooth Derivative Enclosures near Cosine Zeros and Adaptive Sub-Stepping}\label{app:nonsmooth}
+
+Lemma~\ref{lem:midpoint-slope} requires only continuity on $[a, b]$ and uniform enclosure of one-sided derivatives on $(a, b)$. Whenever an integration subinterval $I_u = [a_u, b_u]$ intersects a zero of $\cos(\omega u)$:
+\begin{enumerate}
+\item For $f(u) = |\cos(\omega u)|$, the one-sided derivatives $f'(u^\pm) = -\omega\operatorname{sgn}(\cos(\omega u^\pm))\sin(\omega u)$ satisfy $f'(u^\pm) \in [-\omega, +\omega]$ everywhere, so Backend~A replaces the smooth derivative $-\omega\operatorname{sgn}(\cos)\sin(\omega I_u)$ by $[-\omega_{\max}, +\omega_{\max}]$ whenever $0 \in \cos(\omega I_u)$.
+\item For $g(u) = |\cos(\omega u)|^k$ with $k \ge 1$ ($k = 1/s \ge 2$ in Case~2, $k = 1/\lambda \ge 1$ in Case~3), $g$ is continuous everywhere and piecewise differentiable with one-sided derivatives $g'(u^\pm) = -k\omega |\cos(\omega u)|^{k-1}\operatorname{sgn}(\cos(\omega u^\pm))\sin(\omega u)$. Whenever $0 \in \cos(\omega I_u)$, Backend~A encloses $g'(u^\pm)$ rigorously by $[-k_{\max}\omega_{\max} M_{k-1},\; +k_{\max}\omega_{\max} M_{k-1}]$, where $M_{k-1} := \sup_{u \in I_u} |\cos(\omega u)|^{k-1} \le 1$.
+\item For the entropy term $P_{\mathrm{ent}}(v) := -k^2|\cos w_1||\cos w_2|^k \log|\cos w_2| = k|\cos w_1|\,h(|\cos w_2|^k)$ in \texttt{A5-2} (where $h(y) := -y\log y$ and $k = 1/\lambda \in [1, 1/0.85]$), note that $\frac{d}{dv}(|\cos w_2|^k \log|\cos w_2|)$ has an unbounded logarithmic factor as $|\cos w_2| \to 0$ when $k \to 1$. Accordingly, Backend~A \emph{never} applies Lemma~\ref{lem:midpoint-slope} to $P_{\mathrm{ent}}$ near zeros of $\cos w_2$:
+  \begin{itemize}
+  \item Whenever $\inf_{v \in I_u} |\cos(\omega_2 v)| > 0.05$, $|\cos w_2|$ is strictly bounded away from $0$, so $P_{\mathrm{ent}}$ has bounded one-sided derivatives and is included in the smooth Lemma~\ref{lem:midpoint-slope} step.
+  \item Whenever $\inf_{v \in I_u} |\cos(\omega_2 v)| \le 0.05$, $P_{\mathrm{ent}}$ is omitted from the Lemma~\ref{lem:midpoint-slope} integrand and its integral $\int_{a_u}^{b_u} P_{\mathrm{ent}}(v) v^{-\alpha - 1}\,dv$ is enclosed separately by 0th-order interval multiplication against the exact analytic weight $(a_u^{-\alpha} - b_u^{-\alpha})/\alpha$, using the derivative-free unimodal range enclosure of $h(y) = -y\log y$ on $[y_{\mathrm{lo}}, y_{\mathrm{hi}}] \subset [0, 1]$: let $m_h := \min(h(y_{\mathrm{lo}}), h(y_{\mathrm{hi}}))$ and $M_h := \max(h(y_{\mathrm{lo}}), h(y_{\mathrm{hi}}))$; then $h([y_{\mathrm{lo}}, y_{\mathrm{hi}}]) \subset [m_h, e^{-1}]$ if $e^{-1} \in [y_{\mathrm{lo}}, y_{\mathrm{hi}}]$, and $[m_h, M_h]$ otherwise.
+  \end{itemize}
+\item \emph{Smooth $\lambda \to 0^+$ limit inside certified Case~3 boxes:} On the strip $\lambda \in [0, 0.004]$ of \texttt{A5-4} (and whenever $\omega_2 t < 0.95$ in \texttt{A5-3}), $\sqrt{\lambda\beta}\,t \le \sqrt{0.004 \cdot 0.5}\cdot 18 < 0.81 < 0.95$ throughout $[0, 18]$, so $|\cos(\sqrt{\lambda\beta}\,t)|^{1/\lambda}$ and its $t$-derivative are evaluated via the division-free exponential Maclaurin series
+\[
+\exp\!\left(-\frac{\beta t^2}{2} - \frac{\lambda\beta^2 t^4}{12} - \frac{\lambda^2\beta^3 t^6}{45} - \frac{17\lambda^3\beta^4 t^8}{2520} - \frac{31\lambda^4\beta^5 t^{10}}{14175} - [0, 0.0012]\lambda^5\beta^6 t^{12}\right),
+\]
+which equals $e^{-\beta t^2/2}$ identically at $\lambda = 0$ with no $1/\lambda$ division.
+\item \emph{Adaptive $4\times$ zero-crossing sub-stepping:} In \texttt{A5-2} and \texttt{A5-4}, whenever a subinterval $[a_u, b_u]$ satisfies $0 \in \cos(\omega_1 I_u)$ or $0 \in \cos(\omega_2 I_u)$ (or $\inf_{u\in I_u}|\cos(\omega_2 u)| \le 0.08$ in \texttt{A5-2}), the integrator automatically subdivides $[a_u, b_u]$ into four equal subintervals of width $(b_u - a_u)/4$, reducing the local $O(h^2(U - L))$ midpoint-slope remainder by a factor of $16$ exclusively across the isolated zero crossings.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{GaoQian2026}
+F.~Gao and J.~Qian,
+\emph{Sharp stability of Khintchine's inequality for Rademacher sums},
+arXiv:2608.17802 (2026).
+
+\bibitem{Haagerup1981}
+U.~Haagerup,
+\emph{The best constants in the Khintchine inequality},
+Studia Math.\ \textbf{70} (1981), no.~3, 231--283.
+
+\bibitem{Jakimiuk2025}
+J.~Jakimiuk,
+\emph{Stability of the Khintchine inequality},
+arXiv:2503.07001 (2025).
+
+\bibitem{Komorowski1988}
+R.~Komorowski,
+\emph{On the best possible constants in the Khintchine inequality for $p \ge 3$},
+Bull.\ London Math.\ Soc.\ \textbf{20} (1988), no.~1, 73--75.
+
+\bibitem{NazarovPodkorytov2000}
+F.~Nazarov and A.~Podkorytov,
+\emph{Ball, Haagerup, and distribution functions},
+in \emph{Complex Analysis, Operators, and Related Topics}, Oper.\ Theory Adv.\ Appl., vol.~113, Birkh\"auser, Basel (2000), 247--267.
+
+\bibitem{Whittle1960}
+P.~Whittle,
+\emph{Bounds for the moments of linear and quadratic forms in independent variables},
+Theory Probab.\ Appl.\ \textbf{5} (1960), no.~3, 302--305.
+
+\bibitem{Young1976}
+R.~M.~G.~Young,
+\emph{On the best possible constants in the Khintchine inequality},
+J.\ London Math.\ Soc.\ (2) \textbf{14} (1976), no.~3, 496--504.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,36 @@
+{
+  "schema": "airr-zero-float-cert-v1",
+  "ast_signature": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "pi_enclosure": [
+    "3.1415926535897932384626",
+    "3.1415926535897932384626"
+  ],
+  "ln2_enclosure": [
+    "0.6931471805599453094172",
+    "0.6931471805599453094172"
+  ],
+  "euler_gamma_enclosure": [
+    "0.57721566490147",
+    "0.57721566490153"
+  ],
+  "entropy_constant_2psi32_enclosure": [
+    "0.07297994795715",
+    "0.07297994795726"
+  ],
+  "p_star_enclosure": [
+    "3.5662191619300000",
+    "3.5662191619400000"
+  ],
+  "Phi_at_p_lo_ub": "-0.00000000000005635328",
+  "Phi_at_p_hi_lb": "0.00000000000004195216",
+  "dPhi_at_2_ub": "-0.06508834634401",
+  "dPhi_at_4_ub": "-0.02342167967734",
+  "W_max_decay_ratio_m4_to_44": "0.7402203300",
+  "p3_bifurcation_coeff_of_sqrt2_over_sqrtpi": "-1/16",
+  "all_checks_passed": true
+}
